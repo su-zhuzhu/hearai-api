@@ -61,7 +61,7 @@ export class DictService {
     speaker: string,
   ): Promise<string | null> {
     return this.ossService.generateSignatureUrl(
-      `word_pronunciations/speakers/${speaker}/${phoneticType}/${word}.wav`,
+      `word_pronunciations/speakers/${speaker}/${phoneticType}/${word}.opus`,
     );
   }
 

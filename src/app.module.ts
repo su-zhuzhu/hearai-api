@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
@@ -11,6 +12,8 @@ import { DictModule } from './modules/dict/dict.module';
 
 @Module({
   imports: [
+    // 事件总线：跨模块解耦通信（监听器由各模块 Provider 上的 @OnEvent 自动注册）
+    EventEmitterModule.forRoot(),
     AuthModule,
     UserModule,
     SentenceModule,

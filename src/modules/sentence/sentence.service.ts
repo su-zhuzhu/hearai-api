@@ -1,5 +1,8 @@
 import { OssService } from '@/common/providers/oss.provider';
+import { AppEvents } from '@/common/events/app-events';
+import type { SentenceLevelChangedEvent } from '@/common/events/app-events';
 import { Injectable, Logger } from '@nestjs/common';
+import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../database/prisma.service';
 import { ReportSentenceHistoryDto } from './dto/report-sentence-history.dto';
 import { LearningSentenceService } from './learning-sentence.service';
@@ -122,7 +125,7 @@ export class SentenceService {
     speaker: string,
   ): Promise<string | null> {
     return this.ossService.generateSignatureUrl(
-      `sentence_pronunciations/speakers/${speaker}/ids/${sentenceId.toString()}.wav`,
+      `sentence_pronunciations/speakers/${speaker}/${sentenceId.toString()}.opus`,
     );
   }
 
@@ -241,5 +244,28 @@ export class SentenceService {
       return this.createUserSentenceHistories(userId, sentences);
     }
     return [];
+  }
+
+  /**
+   * 事件总线：用户语句难度变更 -> 清空待练队列，
+   * 下次拉取时按新难度重新规划（SentenceModule 无需依赖 UserModule）
+   */
+  @OnEvent(AppEvents.SentenceLevelChanged)
+  onSentenceLevelChanged({ userId, from, to }: SentenceLevelChangedEvent) {
+    this.logger.log(`用户 ${userId} 难度 ${from} -> ${to}，清理待练队列`);
+    return this.cleanUserQueue(userId);
+  }
+
+  /**
+   * 清理用户当前听力队列
+   * @param userId
+   */
+  async cleanUserQueue(userId: bigint) {
+    await this.prisma.userSentenceHistory.deleteMany({
+      where: {
+        userId,
+        isFinished: false,
+      },
+    });
   }
 }
