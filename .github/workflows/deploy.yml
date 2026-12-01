@@ -37,6 +37,10 @@ jobs:
         run: npm ci
 
       - name: Generate Prisma client
+        # prisma.config.ts 里的 env('DATABASE_URL') 缺变量会抛错;
+        # generate 只读 schema 不连库,占位 URL 即可,无需真实凭据
+        env:
+          DATABASE_URL: mysql://ci-placeholder:ci-placeholder@localhost:3306/ci_placeholder
         run: npx prisma generate
 
       - name: Build (nest)
