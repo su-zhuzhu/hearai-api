@@ -48,6 +48,7 @@ export type SentenceMinAggregateOutputType = {
   level: number | null
   badScore: number | null
   activityId: bigint | null
+  speakers: string | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -61,6 +62,7 @@ export type SentenceMaxAggregateOutputType = {
   level: number | null
   badScore: number | null
   activityId: bigint | null
+  speakers: string | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -104,6 +106,7 @@ export type SentenceMinAggregateInputType = {
   level?: true
   badScore?: true
   activityId?: true
+  speakers?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -117,6 +120,7 @@ export type SentenceMaxAggregateInputType = {
   level?: true
   badScore?: true
   activityId?: true
+  speakers?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -231,7 +235,7 @@ export type SentenceGroupByOutputType = {
   level: number
   badScore: number
   activityId: bigint | null
-  speakers: runtime.JsonValue
+  speakers: string | null
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -268,7 +272,7 @@ export type SentenceWhereInput = {
   level?: Prisma.IntFilter<"Sentence"> | number
   badScore?: Prisma.IntFilter<"Sentence"> | number
   activityId?: Prisma.BigIntNullableFilter<"Sentence"> | bigint | number | null
-  speakers?: Prisma.JsonFilter<"Sentence">
+  speakers?: Prisma.StringNullableFilter<"Sentence"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Sentence"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Sentence"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Sentence"> | Date | string | null
@@ -284,7 +288,7 @@ export type SentenceOrderByWithRelationInput = {
   level?: Prisma.SortOrder
   badScore?: Prisma.SortOrder
   activityId?: Prisma.SortOrderInput | Prisma.SortOrder
-  speakers?: Prisma.SortOrder
+  speakers?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -304,7 +308,7 @@ export type SentenceWhereUniqueInput = Prisma.AtLeast<{
   level?: Prisma.IntFilter<"Sentence"> | number
   badScore?: Prisma.IntFilter<"Sentence"> | number
   activityId?: Prisma.BigIntNullableFilter<"Sentence"> | bigint | number | null
-  speakers?: Prisma.JsonFilter<"Sentence">
+  speakers?: Prisma.StringNullableFilter<"Sentence"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Sentence"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Sentence"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Sentence"> | Date | string | null
@@ -320,7 +324,7 @@ export type SentenceOrderByWithAggregationInput = {
   level?: Prisma.SortOrder
   badScore?: Prisma.SortOrder
   activityId?: Prisma.SortOrderInput | Prisma.SortOrder
-  speakers?: Prisma.SortOrder
+  speakers?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -342,7 +346,7 @@ export type SentenceScalarWhereWithAggregatesInput = {
   level?: Prisma.IntWithAggregatesFilter<"Sentence"> | number
   badScore?: Prisma.IntWithAggregatesFilter<"Sentence"> | number
   activityId?: Prisma.BigIntNullableWithAggregatesFilter<"Sentence"> | bigint | number | null
-  speakers?: Prisma.JsonWithAggregatesFilter<"Sentence">
+  speakers?: Prisma.StringNullableWithAggregatesFilter<"Sentence"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Sentence"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Sentence"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Sentence"> | Date | string | null
@@ -355,7 +359,7 @@ export type SentenceCreateInput = {
   md5: string
   level?: number
   badScore?: number
-  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -371,7 +375,7 @@ export type SentenceUncheckedCreateInput = {
   level?: number
   badScore?: number
   activityId?: bigint | number | null
-  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -385,7 +389,7 @@ export type SentenceUpdateInput = {
   md5?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
-  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -401,7 +405,7 @@ export type SentenceUncheckedUpdateInput = {
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
   activityId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -416,7 +420,7 @@ export type SentenceCreateManyInput = {
   level?: number
   badScore?: number
   activityId?: bigint | number | null
-  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -429,7 +433,7 @@ export type SentenceUpdateManyMutationInput = {
   md5?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
-  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -443,7 +447,7 @@ export type SentenceUncheckedUpdateManyInput = {
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
   activityId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -484,6 +488,7 @@ export type SentenceMaxOrderByAggregateInput = {
   level?: Prisma.SortOrder
   badScore?: Prisma.SortOrder
   activityId?: Prisma.SortOrder
+  speakers?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -497,6 +502,7 @@ export type SentenceMinOrderByAggregateInput = {
   level?: Prisma.SortOrder
   badScore?: Prisma.SortOrder
   activityId?: Prisma.SortOrder
+  speakers?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -595,7 +601,7 @@ export type SentenceCreateWithoutUserSentenceHistoriesInput = {
   md5: string
   level?: number
   badScore?: number
-  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -610,7 +616,7 @@ export type SentenceUncheckedCreateWithoutUserSentenceHistoriesInput = {
   level?: number
   badScore?: number
   activityId?: bigint | number | null
-  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -639,7 +645,7 @@ export type SentenceUpdateWithoutUserSentenceHistoriesInput = {
   md5?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
-  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -654,7 +660,7 @@ export type SentenceUncheckedUpdateWithoutUserSentenceHistoriesInput = {
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
   activityId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -667,7 +673,7 @@ export type SentenceCreateWithoutActivityInput = {
   md5: string
   level?: number
   badScore?: number
-  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -681,7 +687,7 @@ export type SentenceUncheckedCreateWithoutActivityInput = {
   md5: string
   level?: number
   badScore?: number
-  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -725,7 +731,7 @@ export type SentenceScalarWhereInput = {
   level?: Prisma.IntFilter<"Sentence"> | number
   badScore?: Prisma.IntFilter<"Sentence"> | number
   activityId?: Prisma.BigIntNullableFilter<"Sentence"> | bigint | number | null
-  speakers?: Prisma.JsonFilter<"Sentence">
+  speakers?: Prisma.StringNullableFilter<"Sentence"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Sentence"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Sentence"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Sentence"> | Date | string | null
@@ -738,7 +744,7 @@ export type SentenceCreateManyActivityInput = {
   md5: string
   level?: number
   badScore?: number
-  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -751,7 +757,7 @@ export type SentenceUpdateWithoutActivityInput = {
   md5?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
-  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -765,7 +771,7 @@ export type SentenceUncheckedUpdateWithoutActivityInput = {
   md5?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
-  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -779,7 +785,7 @@ export type SentenceUncheckedUpdateManyWithoutActivityInput = {
   md5?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
-  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  speakers?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -877,9 +883,9 @@ export type $SentencePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
      */
     activityId: bigint | null
     /**
-     * 支持的 Speaker 数组
+     * 支持的 Speaker 数组字符串
      */
-    speakers: runtime.JsonValue
+    speakers: string | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -1261,7 +1267,7 @@ export interface SentenceFieldRefs {
   readonly level: Prisma.FieldRef<"Sentence", 'Int'>
   readonly badScore: Prisma.FieldRef<"Sentence", 'Int'>
   readonly activityId: Prisma.FieldRef<"Sentence", 'BigInt'>
-  readonly speakers: Prisma.FieldRef<"Sentence", 'Json'>
+  readonly speakers: Prisma.FieldRef<"Sentence", 'String'>
   readonly createdAt: Prisma.FieldRef<"Sentence", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Sentence", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Sentence", 'DateTime'>

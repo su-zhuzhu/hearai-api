@@ -51,7 +51,7 @@ export class SentenceService {
         sentenceId: v.sentenceId,
         words: v.sentence.words,
         translation: v.sentence.translation,
-        speakers: v.sentence.speakers as string[],
+        speakers: v.sentence.speakers?.split(',') ?? [],
       })),
     );
   }
@@ -94,7 +94,7 @@ export class SentenceService {
         sentenceId: v.sentenceId,
         words: v.sentence.words,
         translation: v.sentence.translation,
-        speakers: v.sentence.speakers as string[],
+        speakers: v.sentence.speakers?.split(',') ?? [],
       })),
     );
   }

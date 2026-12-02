@@ -65,8 +65,8 @@ model Sentence {
 
   /// 活动ID null=不是活动
   activityId BigInt? @map("activity_id") @db.UnsignedBigInt
-  /// 支持的 Speaker 数组
-  speakers   Json
+  /// 支持的 Speaker 数组字符串
+  speakers   String? @db.VarChar(400)
 
   createdAt DateTime  @default(now()) @map("created_at") @db.DateTime(0)
   updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
@@ -77,6 +77,7 @@ model Sentence {
 
   /// 同一语句只能有一条记录
   @@unique(md5)
+  @@index([activityId])
   @@map("sentences")
 }
 
