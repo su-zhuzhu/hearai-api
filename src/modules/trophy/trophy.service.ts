@@ -135,10 +135,11 @@ export class TrophyService {
         id: true,
       },
     });
+    const userTrophyGroupMap = new Map(
+      userTrophyGroupData.map((v) => [v.trophyType, v]),
+    );
     for (const trophyData of trophiesData) {
-      const trophyCountData = userTrophyGroupData.find(
-        (data) => data.trophyType === trophyData.trophyType,
-      );
+      const trophyCountData = userTrophyGroupMap.get(trophyData.trophyType);
       trophyData.count = trophyCountData?._count.id ?? 0;
     }
   }

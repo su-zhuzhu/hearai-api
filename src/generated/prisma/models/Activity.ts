@@ -28,10 +28,14 @@ export type AggregateActivity = {
 
 export type ActivityAvgAggregateOutputType = {
   id: number | null
+  startDate: number | null
+  endDate: number | null
 }
 
 export type ActivitySumAggregateOutputType = {
   id: bigint | null
+  startDate: number | null
+  endDate: number | null
 }
 
 export type ActivityMinAggregateOutputType = {
@@ -39,8 +43,8 @@ export type ActivityMinAggregateOutputType = {
   name: string | null
   desc: string | null
   cover: string | null
-  startTime: Date | null
-  endTime: Date | null
+  startDate: number | null
+  endDate: number | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -51,8 +55,8 @@ export type ActivityMaxAggregateOutputType = {
   name: string | null
   desc: string | null
   cover: string | null
-  startTime: Date | null
-  endTime: Date | null
+  startDate: number | null
+  endDate: number | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -63,8 +67,8 @@ export type ActivityCountAggregateOutputType = {
   name: number
   desc: number
   cover: number
-  startTime: number
-  endTime: number
+  startDate: number
+  endDate: number
   createdAt: number
   updatedAt: number
   deletedAt: number
@@ -74,10 +78,14 @@ export type ActivityCountAggregateOutputType = {
 
 export type ActivityAvgAggregateInputType = {
   id?: true
+  startDate?: true
+  endDate?: true
 }
 
 export type ActivitySumAggregateInputType = {
   id?: true
+  startDate?: true
+  endDate?: true
 }
 
 export type ActivityMinAggregateInputType = {
@@ -85,8 +93,8 @@ export type ActivityMinAggregateInputType = {
   name?: true
   desc?: true
   cover?: true
-  startTime?: true
-  endTime?: true
+  startDate?: true
+  endDate?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -97,8 +105,8 @@ export type ActivityMaxAggregateInputType = {
   name?: true
   desc?: true
   cover?: true
-  startTime?: true
-  endTime?: true
+  startDate?: true
+  endDate?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -109,8 +117,8 @@ export type ActivityCountAggregateInputType = {
   name?: true
   desc?: true
   cover?: true
-  startTime?: true
-  endTime?: true
+  startDate?: true
+  endDate?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -208,8 +216,8 @@ export type ActivityGroupByOutputType = {
   name: string
   desc: string
   cover: string
-  startTime: Date | null
-  endTime: Date | null
+  startDate: number | null
+  endDate: number | null
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -243,11 +251,12 @@ export type ActivityWhereInput = {
   name?: Prisma.StringFilter<"Activity"> | string
   desc?: Prisma.StringFilter<"Activity"> | string
   cover?: Prisma.StringFilter<"Activity"> | string
-  startTime?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
-  endTime?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
+  startDate?: Prisma.IntNullableFilter<"Activity"> | number | null
+  endDate?: Prisma.IntNullableFilter<"Activity"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
+  sentences?: Prisma.SentenceListRelationFilter
 }
 
 export type ActivityOrderByWithRelationInput = {
@@ -255,11 +264,12 @@ export type ActivityOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   desc?: Prisma.SortOrder
   cover?: Prisma.SortOrder
-  startTime?: Prisma.SortOrderInput | Prisma.SortOrder
-  endTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  sentences?: Prisma.SentenceOrderByRelationAggregateInput
   _relevance?: Prisma.ActivityOrderByRelevanceInput
 }
 
@@ -271,11 +281,12 @@ export type ActivityWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ActivityWhereInput | Prisma.ActivityWhereInput[]
   desc?: Prisma.StringFilter<"Activity"> | string
   cover?: Prisma.StringFilter<"Activity"> | string
-  startTime?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
-  endTime?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
+  startDate?: Prisma.IntNullableFilter<"Activity"> | number | null
+  endDate?: Prisma.IntNullableFilter<"Activity"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
+  sentences?: Prisma.SentenceListRelationFilter
 }, "id" | "name" | "id">
 
 export type ActivityOrderByWithAggregationInput = {
@@ -283,8 +294,8 @@ export type ActivityOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   desc?: Prisma.SortOrder
   cover?: Prisma.SortOrder
-  startTime?: Prisma.SortOrderInput | Prisma.SortOrder
-  endTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -303,8 +314,8 @@ export type ActivityScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Activity"> | string
   desc?: Prisma.StringWithAggregatesFilter<"Activity"> | string
   cover?: Prisma.StringWithAggregatesFilter<"Activity"> | string
-  startTime?: Prisma.DateTimeNullableWithAggregatesFilter<"Activity"> | Date | string | null
-  endTime?: Prisma.DateTimeNullableWithAggregatesFilter<"Activity"> | Date | string | null
+  startDate?: Prisma.IntNullableWithAggregatesFilter<"Activity"> | number | null
+  endDate?: Prisma.IntNullableWithAggregatesFilter<"Activity"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Activity"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Activity"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Activity"> | Date | string | null
@@ -315,11 +326,12 @@ export type ActivityCreateInput = {
   name: string
   desc?: string
   cover: string
-  startTime?: Date | string | null
-  endTime?: Date | string | null
+  startDate?: number | null
+  endDate?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  sentences?: Prisma.SentenceCreateNestedManyWithoutActivityInput
 }
 
 export type ActivityUncheckedCreateInput = {
@@ -327,11 +339,12 @@ export type ActivityUncheckedCreateInput = {
   name: string
   desc?: string
   cover: string
-  startTime?: Date | string | null
-  endTime?: Date | string | null
+  startDate?: number | null
+  endDate?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  sentences?: Prisma.SentenceUncheckedCreateNestedManyWithoutActivityInput
 }
 
 export type ActivityUpdateInput = {
@@ -339,11 +352,12 @@ export type ActivityUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.StringFieldUpdateOperationsInput | string
   cover?: Prisma.StringFieldUpdateOperationsInput | string
-  startTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentences?: Prisma.SentenceUpdateManyWithoutActivityNestedInput
 }
 
 export type ActivityUncheckedUpdateInput = {
@@ -351,11 +365,12 @@ export type ActivityUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.StringFieldUpdateOperationsInput | string
   cover?: Prisma.StringFieldUpdateOperationsInput | string
-  startTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentences?: Prisma.SentenceUncheckedUpdateManyWithoutActivityNestedInput
 }
 
 export type ActivityCreateManyInput = {
@@ -363,8 +378,8 @@ export type ActivityCreateManyInput = {
   name: string
   desc?: string
   cover: string
-  startTime?: Date | string | null
-  endTime?: Date | string | null
+  startDate?: number | null
+  endDate?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -375,8 +390,8 @@ export type ActivityUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.StringFieldUpdateOperationsInput | string
   cover?: Prisma.StringFieldUpdateOperationsInput | string
-  startTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -387,11 +402,16 @@ export type ActivityUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.StringFieldUpdateOperationsInput | string
   cover?: Prisma.StringFieldUpdateOperationsInput | string
-  startTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type ActivityNullableScalarRelationFilter = {
+  is?: Prisma.ActivityWhereInput | null
+  isNot?: Prisma.ActivityWhereInput | null
 }
 
 export type ActivityOrderByRelevanceInput = {
@@ -405,8 +425,8 @@ export type ActivityCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   desc?: Prisma.SortOrder
   cover?: Prisma.SortOrder
-  startTime?: Prisma.SortOrder
-  endTime?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -414,6 +434,8 @@ export type ActivityCountOrderByAggregateInput = {
 
 export type ActivityAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
 }
 
 export type ActivityMaxOrderByAggregateInput = {
@@ -421,8 +443,8 @@ export type ActivityMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   desc?: Prisma.SortOrder
   cover?: Prisma.SortOrder
-  startTime?: Prisma.SortOrder
-  endTime?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -433,8 +455,8 @@ export type ActivityMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   desc?: Prisma.SortOrder
   cover?: Prisma.SortOrder
-  startTime?: Prisma.SortOrder
-  endTime?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -442,8 +464,127 @@ export type ActivityMinOrderByAggregateInput = {
 
 export type ActivitySumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
 }
 
+export type ActivityCreateNestedOneWithoutSentencesInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutSentencesInput, Prisma.ActivityUncheckedCreateWithoutSentencesInput>
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutSentencesInput
+  connect?: Prisma.ActivityWhereUniqueInput
+}
+
+export type ActivityUpdateOneWithoutSentencesNestedInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutSentencesInput, Prisma.ActivityUncheckedCreateWithoutSentencesInput>
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutSentencesInput
+  upsert?: Prisma.ActivityUpsertWithoutSentencesInput
+  disconnect?: Prisma.ActivityWhereInput | boolean
+  delete?: Prisma.ActivityWhereInput | boolean
+  connect?: Prisma.ActivityWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ActivityUpdateToOneWithWhereWithoutSentencesInput, Prisma.ActivityUpdateWithoutSentencesInput>, Prisma.ActivityUncheckedUpdateWithoutSentencesInput>
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type ActivityCreateWithoutSentencesInput = {
+  id?: bigint | number
+  name: string
+  desc?: string
+  cover: string
+  startDate?: number | null
+  endDate?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type ActivityUncheckedCreateWithoutSentencesInput = {
+  id?: bigint | number
+  name: string
+  desc?: string
+  cover: string
+  startDate?: number | null
+  endDate?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type ActivityCreateOrConnectWithoutSentencesInput = {
+  where: Prisma.ActivityWhereUniqueInput
+  create: Prisma.XOR<Prisma.ActivityCreateWithoutSentencesInput, Prisma.ActivityUncheckedCreateWithoutSentencesInput>
+}
+
+export type ActivityUpsertWithoutSentencesInput = {
+  update: Prisma.XOR<Prisma.ActivityUpdateWithoutSentencesInput, Prisma.ActivityUncheckedUpdateWithoutSentencesInput>
+  create: Prisma.XOR<Prisma.ActivityCreateWithoutSentencesInput, Prisma.ActivityUncheckedCreateWithoutSentencesInput>
+  where?: Prisma.ActivityWhereInput
+}
+
+export type ActivityUpdateToOneWithWhereWithoutSentencesInput = {
+  where?: Prisma.ActivityWhereInput
+  data: Prisma.XOR<Prisma.ActivityUpdateWithoutSentencesInput, Prisma.ActivityUncheckedUpdateWithoutSentencesInput>
+}
+
+export type ActivityUpdateWithoutSentencesInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  desc?: Prisma.StringFieldUpdateOperationsInput | string
+  cover?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type ActivityUncheckedUpdateWithoutSentencesInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  desc?: Prisma.StringFieldUpdateOperationsInput | string
+  cover?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+
+/**
+ * Count Type ActivityCountOutputType
+ */
+
+export type ActivityCountOutputType = {
+  sentences: number
+}
+
+export type ActivityCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  sentences?: boolean | ActivityCountOutputTypeCountSentencesArgs
+}
+
+/**
+ * ActivityCountOutputType without action
+ */
+export type ActivityCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ActivityCountOutputType
+   */
+  select?: Prisma.ActivityCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ActivityCountOutputType without action
+ */
+export type ActivityCountOutputTypeCountSentencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SentenceWhereInput
+}
 
 
 export type ActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -451,11 +592,13 @@ export type ActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name?: boolean
   desc?: boolean
   cover?: boolean
-  startTime?: boolean
-  endTime?: boolean
+  startDate?: boolean
+  endDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
+  sentences?: boolean | Prisma.Activity$sentencesArgs<ExtArgs>
+  _count?: boolean | Prisma.ActivityCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["activity"]>
 
 
@@ -465,25 +608,31 @@ export type ActivitySelectScalar = {
   name?: boolean
   desc?: boolean
   cover?: boolean
-  startTime?: boolean
-  endTime?: boolean
+  startDate?: boolean
+  endDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "desc" | "cover" | "startTime" | "endTime" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["activity"]>
+export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "desc" | "cover" | "startDate" | "endDate" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["activity"]>
+export type ActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  sentences?: boolean | Prisma.Activity$sentencesArgs<ExtArgs>
+  _count?: boolean | Prisma.ActivityCountOutputTypeDefaultArgs<ExtArgs>
+}
 
 export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Activity"
-  objects: {}
+  objects: {
+    sentences: Prisma.$SentencePayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
     name: string
     desc: string
     cover: string
-    startTime: Date | null
-    endTime: Date | null
+    startDate: number | null
+    endDate: number | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -827,6 +976,7 @@ readonly fields: ActivityFieldRefs;
  */
 export interface Prisma__ActivityClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  sentences<T extends Prisma.Activity$sentencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$sentencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SentencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -860,8 +1010,8 @@ export interface ActivityFieldRefs {
   readonly name: Prisma.FieldRef<"Activity", 'String'>
   readonly desc: Prisma.FieldRef<"Activity", 'String'>
   readonly cover: Prisma.FieldRef<"Activity", 'String'>
-  readonly startTime: Prisma.FieldRef<"Activity", 'DateTime'>
-  readonly endTime: Prisma.FieldRef<"Activity", 'DateTime'>
+  readonly startDate: Prisma.FieldRef<"Activity", 'Int'>
+  readonly endDate: Prisma.FieldRef<"Activity", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Activity", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Activity", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Activity", 'DateTime'>
@@ -882,6 +1032,10 @@ export type ActivityFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   omit?: Prisma.ActivityOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityInclude<ExtArgs> | null
+  /**
    * Filter, which Activity to fetch.
    */
   where: Prisma.ActivityWhereUniqueInput
@@ -900,6 +1054,10 @@ export type ActivityFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.ActivityOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityInclude<ExtArgs> | null
+  /**
    * Filter, which Activity to fetch.
    */
   where: Prisma.ActivityWhereUniqueInput
@@ -917,6 +1075,10 @@ export type ActivityFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the Activity
    */
   omit?: Prisma.ActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityInclude<ExtArgs> | null
   /**
    * Filter, which Activity to fetch.
    */
@@ -966,6 +1128,10 @@ export type ActivityFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extension
    */
   omit?: Prisma.ActivityOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityInclude<ExtArgs> | null
+  /**
    * Filter, which Activity to fetch.
    */
   where?: Prisma.ActivityWhereInput
@@ -1013,6 +1179,10 @@ export type ActivityFindManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Activity
    */
   omit?: Prisma.ActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityInclude<ExtArgs> | null
   /**
    * Filter, which Activities to fetch.
    */
@@ -1062,6 +1232,10 @@ export type ActivityCreateArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.ActivityOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityInclude<ExtArgs> | null
+  /**
    * The data needed to create a Activity.
    */
   data: Prisma.XOR<Prisma.ActivityCreateInput, Prisma.ActivityUncheckedCreateInput>
@@ -1090,6 +1264,10 @@ export type ActivityUpdateArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Activity
    */
   omit?: Prisma.ActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityInclude<ExtArgs> | null
   /**
    * The data needed to update a Activity.
    */
@@ -1131,6 +1309,10 @@ export type ActivityUpsertArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.ActivityOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityInclude<ExtArgs> | null
+  /**
    * The filter to search for the Activity to update in case it exists.
    */
   where: Prisma.ActivityWhereUniqueInput
@@ -1157,6 +1339,10 @@ export type ActivityDeleteArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.ActivityOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityInclude<ExtArgs> | null
+  /**
    * Filter which Activity to delete.
    */
   where: Prisma.ActivityWhereUniqueInput
@@ -1177,6 +1363,30 @@ export type ActivityDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * Activity.sentences
+ */
+export type Activity$sentencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Sentence
+   */
+  select?: Prisma.SentenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Sentence
+   */
+  omit?: Prisma.SentenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SentenceInclude<ExtArgs> | null
+  where?: Prisma.SentenceWhereInput
+  orderBy?: Prisma.SentenceOrderByWithRelationInput | Prisma.SentenceOrderByWithRelationInput[]
+  cursor?: Prisma.SentenceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SentenceScalarFieldEnum | Prisma.SentenceScalarFieldEnum[]
+}
+
+/**
  * Activity without action
  */
 export type ActivityDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1188,4 +1398,8 @@ export type ActivityDefaultArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Activity
    */
   omit?: Prisma.ActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityInclude<ExtArgs> | null
 }

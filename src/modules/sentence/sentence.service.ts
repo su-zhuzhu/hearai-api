@@ -1,5 +1,3 @@
-import { OssService } from '@/common/providers/oss.provider';
-import { Sentence, UserSentenceHistory } from '@/generated/prisma/client';
 import { Injectable, Logger } from '@nestjs/common';
 import { WordTokenizer } from 'natural';
 import { PrismaService } from '../../database/prisma.service';
@@ -7,6 +5,7 @@ import { ReportSentenceHistoryDto } from './dto/report-sentence-history.dto';
 import { UserSentenceHistoryDto } from './dto/sentence.dto';
 import { LearningSentenceService } from './learning-sentence.service';
 import { ReviewSentenceService } from './review-sentence.service';
+import { SentencePronService } from './sentence-pron.service';
 
 @Injectable()
 export class SentenceService {
@@ -17,7 +16,7 @@ export class SentenceService {
     private readonly prisma: PrismaService,
     private readonly learningSentenceService: LearningSentenceService,
     private readonly reviewSentenceService: ReviewSentenceService,
-    private readonly ossService: OssService,
+    private readonly sentencePronService: SentencePronService,
   ) {}
 
   /**
@@ -46,7 +45,15 @@ export class SentenceService {
         },
       });
 
-    return this.formatDto(userSentenceHistories);
+    return this.formatDto(
+      userSentenceHistories.map((v) => ({
+        id: v.id,
+        sentenceId: v.sentenceId,
+        words: v.sentence.words,
+        translation: v.sentence.translation,
+        speakers: v.sentence.speakers as string[],
+      })),
+    );
   }
 
   /**
@@ -81,49 +88,59 @@ export class SentenceService {
         },
       });
 
-    return this.formatDto(userSentenceHistories);
+    return this.formatDto(
+      userSentenceHistories.map((v) => ({
+        id: v.id,
+        sentenceId: v.sentenceId,
+        words: v.sentence.words,
+        translation: v.sentence.translation,
+        speakers: v.sentence.speakers as string[],
+      })),
+    );
   }
 
+  /**
+   * 整理DTO，加发音URL、加分词
+   * @param data
+   * @returns
+   */
   private async formatDto(
-    userSentenceHistories: (UserSentenceHistory & { sentence: Sentence })[],
+    data: {
+      id: bigint;
+      sentenceId: bigint;
+      words: string;
+      translation: string;
+      speakers: string[];
+    }[],
   ): Promise<UserSentenceHistoryDto[]> {
     const pronUrls: { sentenceId: bigint; pronUrl: string | null }[] = [];
     await Promise.all(
-      userSentenceHistories.map(async (userSentenceHistory) => {
+      data.map(async (v) => {
         pronUrls.push({
-          sentenceId: userSentenceHistory.sentenceId,
-          pronUrl: await this.getPronUrl(
-            userSentenceHistory.sentenceId,
-            userSentenceHistory.speaker,
+          sentenceId: v.sentenceId,
+          pronUrl: await this.sentencePronService.getPronUrl(
+            v.sentenceId,
+            v.speakers,
           ),
         });
       }),
     );
 
-    return userSentenceHistories.map((userSentenceHistory) => {
+    return data.map((v) => {
       const tokenizeWords = this.tokenizer
-        .tokenize(userSentenceHistory.sentence.words)
+        .tokenize(v.words)
         .map((v) => v.toLowerCase());
 
       const pronUrl = pronUrls.find(
-        (pronUrl) => pronUrl.sentenceId === userSentenceHistory.sentenceId,
+        (pronUrl) => pronUrl.sentenceId === v.sentenceId,
       )?.pronUrl;
       return {
-        taskId: userSentenceHistory.id.toString(),
+        taskId: v.id.toString(),
         tokenizeWords,
-        translation: userSentenceHistory.sentence.translation,
+        translation: v.translation,
         pronUrl: pronUrl || null,
       };
     });
-  }
-
-  private async getPronUrl(
-    sentenceId: bigint,
-    speaker: string,
-  ): Promise<string | null> {
-    return this.ossService.generateSignatureUrl(
-      `sentence_pronunciations/speakers/${speaker}/${sentenceId.toString()}.opus`,
-    );
   }
 
   /**

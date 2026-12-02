@@ -63,11 +63,17 @@ model Sentence {
   /// 差评数量
   badScore    Int    @default(0) @map("bad_score") @db.UnsignedInt
 
+  /// 活动ID null=不是活动
+  activityId BigInt? @map("activity_id") @db.UnsignedBigInt
+  /// 支持的 Speaker 数组
+  speakers   Json
+
   createdAt DateTime  @default(now()) @map("created_at") @db.DateTime(0)
   updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
   deletedAt DateTime? @map("deleted_at") @db.DateTime(0)
 
   userSentenceHistories UserSentenceHistory[]
+  activity              Activity?             @relation(fields: [activityId], references: [id])
 
   /// 同一语句只能有一条记录
   @@unique(md5)
@@ -212,16 +218,18 @@ model UserNotification {
 
 /// 活动定义表
 model Activity {
-  id        BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
-  name      String    @db.VarChar(100)
-  desc      String    @default("") @db.VarChar(200)
-  cover     String    @db.VarChar(200)
-  startTime DateTime? @map("start_time") @db.DateTime(0)
-  endTime   DateTime? @map("end_time") @db.DateTime(0)
+  id        BigInt @id @default(autoincrement()) @db.UnsignedBigInt
+  name      String @db.VarChar(100)
+  desc      String @default("") @db.VarChar(200)
+  cover     String @db.VarChar(200)
+  startDate Int?   @map("start_date") @db.UnsignedInt
+  endDate   Int?   @map("end_date") @db.UnsignedInt
 
   createdAt DateTime  @default(now()) @map("created_at") @db.DateTime(0)
   updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
   deletedAt DateTime? @map("deleted_at") @db.DateTime(0)
+
+  sentences Sentence[]
 
   @@unique([name])
   @@unique([id])

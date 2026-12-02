@@ -17,6 +17,7 @@ import { PrismaClient } from './generated/prisma/client';
 import { PrismaService } from './database/prisma.service';
 import { UserMetricModule } from './modules/user-metric/user-metric.module';
 import { TrophyModule } from './modules/trophy/trophy.module';
+import { ActivityModule } from './modules/activity/activity.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { TrophyModule } from './modules/trophy/trophy.module';
     PrismaModule,
     TrophyModule,
     UserMetricModule,
+    ActivityModule,
     ClsModule.forRoot({
       global: true,
       middleware: {

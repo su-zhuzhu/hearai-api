@@ -30,12 +30,14 @@ export type SentenceAvgAggregateOutputType = {
   id: number | null
   level: number | null
   badScore: number | null
+  activityId: number | null
 }
 
 export type SentenceSumAggregateOutputType = {
   id: bigint | null
   level: number | null
   badScore: number | null
+  activityId: bigint | null
 }
 
 export type SentenceMinAggregateOutputType = {
@@ -45,6 +47,7 @@ export type SentenceMinAggregateOutputType = {
   md5: string | null
   level: number | null
   badScore: number | null
+  activityId: bigint | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -57,6 +60,7 @@ export type SentenceMaxAggregateOutputType = {
   md5: string | null
   level: number | null
   badScore: number | null
+  activityId: bigint | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -69,6 +73,8 @@ export type SentenceCountAggregateOutputType = {
   md5: number
   level: number
   badScore: number
+  activityId: number
+  speakers: number
   createdAt: number
   updatedAt: number
   deletedAt: number
@@ -80,12 +86,14 @@ export type SentenceAvgAggregateInputType = {
   id?: true
   level?: true
   badScore?: true
+  activityId?: true
 }
 
 export type SentenceSumAggregateInputType = {
   id?: true
   level?: true
   badScore?: true
+  activityId?: true
 }
 
 export type SentenceMinAggregateInputType = {
@@ -95,6 +103,7 @@ export type SentenceMinAggregateInputType = {
   md5?: true
   level?: true
   badScore?: true
+  activityId?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -107,6 +116,7 @@ export type SentenceMaxAggregateInputType = {
   md5?: true
   level?: true
   badScore?: true
+  activityId?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -119,6 +129,8 @@ export type SentenceCountAggregateInputType = {
   md5?: true
   level?: true
   badScore?: true
+  activityId?: true
+  speakers?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -218,6 +230,8 @@ export type SentenceGroupByOutputType = {
   md5: string
   level: number
   badScore: number
+  activityId: bigint | null
+  speakers: runtime.JsonValue
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -253,10 +267,13 @@ export type SentenceWhereInput = {
   md5?: Prisma.StringFilter<"Sentence"> | string
   level?: Prisma.IntFilter<"Sentence"> | number
   badScore?: Prisma.IntFilter<"Sentence"> | number
+  activityId?: Prisma.BigIntNullableFilter<"Sentence"> | bigint | number | null
+  speakers?: Prisma.JsonFilter<"Sentence">
   createdAt?: Prisma.DateTimeFilter<"Sentence"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Sentence"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Sentence"> | Date | string | null
   userSentenceHistories?: Prisma.UserSentenceHistoryListRelationFilter
+  activity?: Prisma.XOR<Prisma.ActivityNullableScalarRelationFilter, Prisma.ActivityWhereInput> | null
 }
 
 export type SentenceOrderByWithRelationInput = {
@@ -266,10 +283,13 @@ export type SentenceOrderByWithRelationInput = {
   md5?: Prisma.SortOrder
   level?: Prisma.SortOrder
   badScore?: Prisma.SortOrder
+  activityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  speakers?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   userSentenceHistories?: Prisma.UserSentenceHistoryOrderByRelationAggregateInput
+  activity?: Prisma.ActivityOrderByWithRelationInput
   _relevance?: Prisma.SentenceOrderByRelevanceInput
 }
 
@@ -283,10 +303,13 @@ export type SentenceWhereUniqueInput = Prisma.AtLeast<{
   translation?: Prisma.StringFilter<"Sentence"> | string
   level?: Prisma.IntFilter<"Sentence"> | number
   badScore?: Prisma.IntFilter<"Sentence"> | number
+  activityId?: Prisma.BigIntNullableFilter<"Sentence"> | bigint | number | null
+  speakers?: Prisma.JsonFilter<"Sentence">
   createdAt?: Prisma.DateTimeFilter<"Sentence"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Sentence"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Sentence"> | Date | string | null
   userSentenceHistories?: Prisma.UserSentenceHistoryListRelationFilter
+  activity?: Prisma.XOR<Prisma.ActivityNullableScalarRelationFilter, Prisma.ActivityWhereInput> | null
 }, "id" | "md5">
 
 export type SentenceOrderByWithAggregationInput = {
@@ -296,6 +319,8 @@ export type SentenceOrderByWithAggregationInput = {
   md5?: Prisma.SortOrder
   level?: Prisma.SortOrder
   badScore?: Prisma.SortOrder
+  activityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  speakers?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -316,6 +341,8 @@ export type SentenceScalarWhereWithAggregatesInput = {
   md5?: Prisma.StringWithAggregatesFilter<"Sentence"> | string
   level?: Prisma.IntWithAggregatesFilter<"Sentence"> | number
   badScore?: Prisma.IntWithAggregatesFilter<"Sentence"> | number
+  activityId?: Prisma.BigIntNullableWithAggregatesFilter<"Sentence"> | bigint | number | null
+  speakers?: Prisma.JsonWithAggregatesFilter<"Sentence">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Sentence"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Sentence"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Sentence"> | Date | string | null
@@ -328,10 +355,12 @@ export type SentenceCreateInput = {
   md5: string
   level?: number
   badScore?: number
+  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   userSentenceHistories?: Prisma.UserSentenceHistoryCreateNestedManyWithoutSentenceInput
+  activity?: Prisma.ActivityCreateNestedOneWithoutSentencesInput
 }
 
 export type SentenceUncheckedCreateInput = {
@@ -341,6 +370,8 @@ export type SentenceUncheckedCreateInput = {
   md5: string
   level?: number
   badScore?: number
+  activityId?: bigint | number | null
+  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -354,10 +385,12 @@ export type SentenceUpdateInput = {
   md5?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
+  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   userSentenceHistories?: Prisma.UserSentenceHistoryUpdateManyWithoutSentenceNestedInput
+  activity?: Prisma.ActivityUpdateOneWithoutSentencesNestedInput
 }
 
 export type SentenceUncheckedUpdateInput = {
@@ -367,6 +400,8 @@ export type SentenceUncheckedUpdateInput = {
   md5?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
+  activityId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -380,6 +415,8 @@ export type SentenceCreateManyInput = {
   md5: string
   level?: number
   badScore?: number
+  activityId?: bigint | number | null
+  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -392,6 +429,7 @@ export type SentenceUpdateManyMutationInput = {
   md5?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
+  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -404,6 +442,8 @@ export type SentenceUncheckedUpdateManyInput = {
   md5?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
+  activityId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -422,6 +462,8 @@ export type SentenceCountOrderByAggregateInput = {
   md5?: Prisma.SortOrder
   level?: Prisma.SortOrder
   badScore?: Prisma.SortOrder
+  activityId?: Prisma.SortOrder
+  speakers?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -431,6 +473,7 @@ export type SentenceAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   level?: Prisma.SortOrder
   badScore?: Prisma.SortOrder
+  activityId?: Prisma.SortOrder
 }
 
 export type SentenceMaxOrderByAggregateInput = {
@@ -440,6 +483,7 @@ export type SentenceMaxOrderByAggregateInput = {
   md5?: Prisma.SortOrder
   level?: Prisma.SortOrder
   badScore?: Prisma.SortOrder
+  activityId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -452,6 +496,7 @@ export type SentenceMinOrderByAggregateInput = {
   md5?: Prisma.SortOrder
   level?: Prisma.SortOrder
   badScore?: Prisma.SortOrder
+  activityId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -461,11 +506,30 @@ export type SentenceSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   level?: Prisma.SortOrder
   badScore?: Prisma.SortOrder
+  activityId?: Prisma.SortOrder
 }
 
 export type SentenceScalarRelationFilter = {
   is?: Prisma.SentenceWhereInput
   isNot?: Prisma.SentenceWhereInput
+}
+
+export type SentenceListRelationFilter = {
+  every?: Prisma.SentenceWhereInput
+  some?: Prisma.SentenceWhereInput
+  none?: Prisma.SentenceWhereInput
+}
+
+export type SentenceOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type NullableBigIntFieldUpdateOperationsInput = {
+  set?: bigint | number | null
+  increment?: bigint | number
+  decrement?: bigint | number
+  multiply?: bigint | number
+  divide?: bigint | number
 }
 
 export type SentenceCreateNestedOneWithoutUserSentenceHistoriesInput = {
@@ -482,6 +546,48 @@ export type SentenceUpdateOneRequiredWithoutUserSentenceHistoriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SentenceUpdateToOneWithWhereWithoutUserSentenceHistoriesInput, Prisma.SentenceUpdateWithoutUserSentenceHistoriesInput>, Prisma.SentenceUncheckedUpdateWithoutUserSentenceHistoriesInput>
 }
 
+export type SentenceCreateNestedManyWithoutActivityInput = {
+  create?: Prisma.XOR<Prisma.SentenceCreateWithoutActivityInput, Prisma.SentenceUncheckedCreateWithoutActivityInput> | Prisma.SentenceCreateWithoutActivityInput[] | Prisma.SentenceUncheckedCreateWithoutActivityInput[]
+  connectOrCreate?: Prisma.SentenceCreateOrConnectWithoutActivityInput | Prisma.SentenceCreateOrConnectWithoutActivityInput[]
+  createMany?: Prisma.SentenceCreateManyActivityInputEnvelope
+  connect?: Prisma.SentenceWhereUniqueInput | Prisma.SentenceWhereUniqueInput[]
+}
+
+export type SentenceUncheckedCreateNestedManyWithoutActivityInput = {
+  create?: Prisma.XOR<Prisma.SentenceCreateWithoutActivityInput, Prisma.SentenceUncheckedCreateWithoutActivityInput> | Prisma.SentenceCreateWithoutActivityInput[] | Prisma.SentenceUncheckedCreateWithoutActivityInput[]
+  connectOrCreate?: Prisma.SentenceCreateOrConnectWithoutActivityInput | Prisma.SentenceCreateOrConnectWithoutActivityInput[]
+  createMany?: Prisma.SentenceCreateManyActivityInputEnvelope
+  connect?: Prisma.SentenceWhereUniqueInput | Prisma.SentenceWhereUniqueInput[]
+}
+
+export type SentenceUpdateManyWithoutActivityNestedInput = {
+  create?: Prisma.XOR<Prisma.SentenceCreateWithoutActivityInput, Prisma.SentenceUncheckedCreateWithoutActivityInput> | Prisma.SentenceCreateWithoutActivityInput[] | Prisma.SentenceUncheckedCreateWithoutActivityInput[]
+  connectOrCreate?: Prisma.SentenceCreateOrConnectWithoutActivityInput | Prisma.SentenceCreateOrConnectWithoutActivityInput[]
+  upsert?: Prisma.SentenceUpsertWithWhereUniqueWithoutActivityInput | Prisma.SentenceUpsertWithWhereUniqueWithoutActivityInput[]
+  createMany?: Prisma.SentenceCreateManyActivityInputEnvelope
+  set?: Prisma.SentenceWhereUniqueInput | Prisma.SentenceWhereUniqueInput[]
+  disconnect?: Prisma.SentenceWhereUniqueInput | Prisma.SentenceWhereUniqueInput[]
+  delete?: Prisma.SentenceWhereUniqueInput | Prisma.SentenceWhereUniqueInput[]
+  connect?: Prisma.SentenceWhereUniqueInput | Prisma.SentenceWhereUniqueInput[]
+  update?: Prisma.SentenceUpdateWithWhereUniqueWithoutActivityInput | Prisma.SentenceUpdateWithWhereUniqueWithoutActivityInput[]
+  updateMany?: Prisma.SentenceUpdateManyWithWhereWithoutActivityInput | Prisma.SentenceUpdateManyWithWhereWithoutActivityInput[]
+  deleteMany?: Prisma.SentenceScalarWhereInput | Prisma.SentenceScalarWhereInput[]
+}
+
+export type SentenceUncheckedUpdateManyWithoutActivityNestedInput = {
+  create?: Prisma.XOR<Prisma.SentenceCreateWithoutActivityInput, Prisma.SentenceUncheckedCreateWithoutActivityInput> | Prisma.SentenceCreateWithoutActivityInput[] | Prisma.SentenceUncheckedCreateWithoutActivityInput[]
+  connectOrCreate?: Prisma.SentenceCreateOrConnectWithoutActivityInput | Prisma.SentenceCreateOrConnectWithoutActivityInput[]
+  upsert?: Prisma.SentenceUpsertWithWhereUniqueWithoutActivityInput | Prisma.SentenceUpsertWithWhereUniqueWithoutActivityInput[]
+  createMany?: Prisma.SentenceCreateManyActivityInputEnvelope
+  set?: Prisma.SentenceWhereUniqueInput | Prisma.SentenceWhereUniqueInput[]
+  disconnect?: Prisma.SentenceWhereUniqueInput | Prisma.SentenceWhereUniqueInput[]
+  delete?: Prisma.SentenceWhereUniqueInput | Prisma.SentenceWhereUniqueInput[]
+  connect?: Prisma.SentenceWhereUniqueInput | Prisma.SentenceWhereUniqueInput[]
+  update?: Prisma.SentenceUpdateWithWhereUniqueWithoutActivityInput | Prisma.SentenceUpdateWithWhereUniqueWithoutActivityInput[]
+  updateMany?: Prisma.SentenceUpdateManyWithWhereWithoutActivityInput | Prisma.SentenceUpdateManyWithWhereWithoutActivityInput[]
+  deleteMany?: Prisma.SentenceScalarWhereInput | Prisma.SentenceScalarWhereInput[]
+}
+
 export type SentenceCreateWithoutUserSentenceHistoriesInput = {
   id?: bigint | number
   words: string
@@ -489,9 +595,11 @@ export type SentenceCreateWithoutUserSentenceHistoriesInput = {
   md5: string
   level?: number
   badScore?: number
+  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  activity?: Prisma.ActivityCreateNestedOneWithoutSentencesInput
 }
 
 export type SentenceUncheckedCreateWithoutUserSentenceHistoriesInput = {
@@ -501,6 +609,8 @@ export type SentenceUncheckedCreateWithoutUserSentenceHistoriesInput = {
   md5: string
   level?: number
   badScore?: number
+  activityId?: bigint | number | null
+  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -529,9 +639,11 @@ export type SentenceUpdateWithoutUserSentenceHistoriesInput = {
   md5?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
+  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activity?: Prisma.ActivityUpdateOneWithoutSentencesNestedInput
 }
 
 export type SentenceUncheckedUpdateWithoutUserSentenceHistoriesInput = {
@@ -541,6 +653,133 @@ export type SentenceUncheckedUpdateWithoutUserSentenceHistoriesInput = {
   md5?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   badScore?: Prisma.IntFieldUpdateOperationsInput | number
+  activityId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type SentenceCreateWithoutActivityInput = {
+  id?: bigint | number
+  words: string
+  translation: string
+  md5: string
+  level?: number
+  badScore?: number
+  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  userSentenceHistories?: Prisma.UserSentenceHistoryCreateNestedManyWithoutSentenceInput
+}
+
+export type SentenceUncheckedCreateWithoutActivityInput = {
+  id?: bigint | number
+  words: string
+  translation: string
+  md5: string
+  level?: number
+  badScore?: number
+  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  userSentenceHistories?: Prisma.UserSentenceHistoryUncheckedCreateNestedManyWithoutSentenceInput
+}
+
+export type SentenceCreateOrConnectWithoutActivityInput = {
+  where: Prisma.SentenceWhereUniqueInput
+  create: Prisma.XOR<Prisma.SentenceCreateWithoutActivityInput, Prisma.SentenceUncheckedCreateWithoutActivityInput>
+}
+
+export type SentenceCreateManyActivityInputEnvelope = {
+  data: Prisma.SentenceCreateManyActivityInput | Prisma.SentenceCreateManyActivityInput[]
+  skipDuplicates?: boolean
+}
+
+export type SentenceUpsertWithWhereUniqueWithoutActivityInput = {
+  where: Prisma.SentenceWhereUniqueInput
+  update: Prisma.XOR<Prisma.SentenceUpdateWithoutActivityInput, Prisma.SentenceUncheckedUpdateWithoutActivityInput>
+  create: Prisma.XOR<Prisma.SentenceCreateWithoutActivityInput, Prisma.SentenceUncheckedCreateWithoutActivityInput>
+}
+
+export type SentenceUpdateWithWhereUniqueWithoutActivityInput = {
+  where: Prisma.SentenceWhereUniqueInput
+  data: Prisma.XOR<Prisma.SentenceUpdateWithoutActivityInput, Prisma.SentenceUncheckedUpdateWithoutActivityInput>
+}
+
+export type SentenceUpdateManyWithWhereWithoutActivityInput = {
+  where: Prisma.SentenceScalarWhereInput
+  data: Prisma.XOR<Prisma.SentenceUpdateManyMutationInput, Prisma.SentenceUncheckedUpdateManyWithoutActivityInput>
+}
+
+export type SentenceScalarWhereInput = {
+  AND?: Prisma.SentenceScalarWhereInput | Prisma.SentenceScalarWhereInput[]
+  OR?: Prisma.SentenceScalarWhereInput[]
+  NOT?: Prisma.SentenceScalarWhereInput | Prisma.SentenceScalarWhereInput[]
+  id?: Prisma.BigIntFilter<"Sentence"> | bigint | number
+  words?: Prisma.StringFilter<"Sentence"> | string
+  translation?: Prisma.StringFilter<"Sentence"> | string
+  md5?: Prisma.StringFilter<"Sentence"> | string
+  level?: Prisma.IntFilter<"Sentence"> | number
+  badScore?: Prisma.IntFilter<"Sentence"> | number
+  activityId?: Prisma.BigIntNullableFilter<"Sentence"> | bigint | number | null
+  speakers?: Prisma.JsonFilter<"Sentence">
+  createdAt?: Prisma.DateTimeFilter<"Sentence"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Sentence"> | Date | string
+  deletedAt?: Prisma.DateTimeNullableFilter<"Sentence"> | Date | string | null
+}
+
+export type SentenceCreateManyActivityInput = {
+  id?: bigint | number
+  words: string
+  translation: string
+  md5: string
+  level?: number
+  badScore?: number
+  speakers: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type SentenceUpdateWithoutActivityInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  words?: Prisma.StringFieldUpdateOperationsInput | string
+  translation?: Prisma.StringFieldUpdateOperationsInput | string
+  md5?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  badScore?: Prisma.IntFieldUpdateOperationsInput | number
+  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userSentenceHistories?: Prisma.UserSentenceHistoryUpdateManyWithoutSentenceNestedInput
+}
+
+export type SentenceUncheckedUpdateWithoutActivityInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  words?: Prisma.StringFieldUpdateOperationsInput | string
+  translation?: Prisma.StringFieldUpdateOperationsInput | string
+  md5?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  badScore?: Prisma.IntFieldUpdateOperationsInput | number
+  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userSentenceHistories?: Prisma.UserSentenceHistoryUncheckedUpdateManyWithoutSentenceNestedInput
+}
+
+export type SentenceUncheckedUpdateManyWithoutActivityInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  words?: Prisma.StringFieldUpdateOperationsInput | string
+  translation?: Prisma.StringFieldUpdateOperationsInput | string
+  md5?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  badScore?: Prisma.IntFieldUpdateOperationsInput | number
+  speakers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -584,10 +823,13 @@ export type SentenceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   md5?: boolean
   level?: boolean
   badScore?: boolean
+  activityId?: boolean
+  speakers?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
   userSentenceHistories?: boolean | Prisma.Sentence$userSentenceHistoriesArgs<ExtArgs>
+  activity?: boolean | Prisma.Sentence$activityArgs<ExtArgs>
   _count?: boolean | Prisma.SentenceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sentence"]>
 
@@ -600,14 +842,17 @@ export type SentenceSelectScalar = {
   md5?: boolean
   level?: boolean
   badScore?: boolean
+  activityId?: boolean
+  speakers?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type SentenceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "words" | "translation" | "md5" | "level" | "badScore" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["sentence"]>
+export type SentenceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "words" | "translation" | "md5" | "level" | "badScore" | "activityId" | "speakers" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["sentence"]>
 export type SentenceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   userSentenceHistories?: boolean | Prisma.Sentence$userSentenceHistoriesArgs<ExtArgs>
+  activity?: boolean | Prisma.Sentence$activityArgs<ExtArgs>
   _count?: boolean | Prisma.SentenceCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -615,6 +860,7 @@ export type $SentencePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   name: "Sentence"
   objects: {
     userSentenceHistories: Prisma.$UserSentenceHistoryPayload<ExtArgs>[]
+    activity: Prisma.$ActivityPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
@@ -626,6 +872,14 @@ export type $SentencePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
      * 差评数量
      */
     badScore: number
+    /**
+     * 活动ID null=不是活动
+     */
+    activityId: bigint | null
+    /**
+     * 支持的 Speaker 数组
+     */
+    speakers: runtime.JsonValue
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -970,6 +1224,7 @@ readonly fields: SentenceFieldRefs;
 export interface Prisma__SentenceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   userSentenceHistories<T extends Prisma.Sentence$userSentenceHistoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Sentence$userSentenceHistoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserSentenceHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  activity<T extends Prisma.Sentence$activityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Sentence$activityArgs<ExtArgs>>): Prisma.Prisma__ActivityClient<runtime.Types.Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1005,6 +1260,8 @@ export interface SentenceFieldRefs {
   readonly md5: Prisma.FieldRef<"Sentence", 'String'>
   readonly level: Prisma.FieldRef<"Sentence", 'Int'>
   readonly badScore: Prisma.FieldRef<"Sentence", 'Int'>
+  readonly activityId: Prisma.FieldRef<"Sentence", 'BigInt'>
+  readonly speakers: Prisma.FieldRef<"Sentence", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Sentence", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Sentence", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Sentence", 'DateTime'>
@@ -1377,6 +1634,25 @@ export type Sentence$userSentenceHistoriesArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.UserSentenceHistoryScalarFieldEnum | Prisma.UserSentenceHistoryScalarFieldEnum[]
+}
+
+/**
+ * Sentence.activity
+ */
+export type Sentence$activityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Activity
+   */
+  select?: Prisma.ActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Activity
+   */
+  omit?: Prisma.ActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityInclude<ExtArgs> | null
+  where?: Prisma.ActivityWhereInput
 }
 
 /**

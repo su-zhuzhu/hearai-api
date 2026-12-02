@@ -1,4 +1,6 @@
 import { SPEAKERS } from '@/common/constants/constants';
+import { getToday } from '@/common/tools/tool';
+import { SentenceWhereInput } from '@/generated/prisma/models';
 import { Injectable } from '@nestjs/common';
 import { clamp, randomInt, sample, shuffle } from 'es-toolkit';
 import { PrismaService } from '../../database/prisma.service';
@@ -27,6 +29,8 @@ export class LearningSentenceService {
         userSentenceHistories: {
           none: { userId },
         },
+        // 包括限时语句
+        ...this.getAvailableSentenceWhere(getToday()),
       },
     });
     // 无句可学
@@ -83,6 +87,8 @@ export class LearningSentenceService {
         userSentenceHistories: {
           none: { userId }, // 不存在任何关联记录
         },
+        // 包括限时语句
+        ...this.getAvailableSentenceWhere(getToday()),
       },
       select: {
         id: true,
@@ -109,5 +115,36 @@ export class LearningSentenceService {
       sentenceId: sentence.id,
       speaker: sentence.speaker,
     }));
+  }
+
+  /**
+   * 得到包含限时语句的语句
+   * @param today
+   * @returns
+   */
+  private getAvailableSentenceWhere(today: number): SentenceWhereInput {
+    return {
+      OR: [
+        // 普通语句
+        {
+          activity: null,
+        },
+        // 活动限时语句：在有效期内
+        {
+          activity: {
+            is: {
+              AND: [
+                {
+                  OR: [{ startDate: null }, { startDate: { lte: today } }],
+                },
+                {
+                  OR: [{ endDate: null }, { endDate: { gte: today } }],
+                },
+              ],
+            },
+          },
+        },
+      ],
+    };
   }
 }

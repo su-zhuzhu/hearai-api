@@ -4,6 +4,7 @@ import { ReviewSentenceService } from './review-sentence.service';
 import { SentenceController } from './sentence.controller';
 import { SentenceService } from './sentence.service';
 import { OssService } from '@/common/providers/oss.provider';
+import { SentencePronService } from './sentence-pron.service';
 
 @Module({
   imports: [],
@@ -13,6 +14,7 @@ import { OssService } from '@/common/providers/oss.provider';
     SentenceService,
     ReviewSentenceService,
     LearningSentenceService,
+    SentencePronService,
   ],
   exports: [SentenceService],
 })
