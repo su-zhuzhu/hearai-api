@@ -1,15 +1,12 @@
 import { OssService } from '@/common/providers/oss.provider';
-import { AppEvents } from '@/common/events/app-events';
-import type { SentenceLevelChangedEvent } from '@/common/events/app-events';
+import { Sentence, UserSentenceHistory } from '@/generated/prisma/client';
 import { Injectable, Logger } from '@nestjs/common';
-import { OnEvent } from '@nestjs/event-emitter';
+import { WordTokenizer } from 'natural';
 import { PrismaService } from '../../database/prisma.service';
 import { ReportSentenceHistoryDto } from './dto/report-sentence-history.dto';
+import { UserSentenceHistoryDto } from './dto/sentence.dto';
 import { LearningSentenceService } from './learning-sentence.service';
 import { ReviewSentenceService } from './review-sentence.service';
-import { UserSentenceHistoryDto } from './dto/sentence.dto';
-import { WordTokenizer } from 'natural';
-import { Sentence, UserSentenceHistory } from '@/generated/prisma/client';
 
 @Injectable()
 export class SentenceService {
@@ -244,16 +241,6 @@ export class SentenceService {
       return this.createUserSentenceHistories(userId, sentences);
     }
     return [];
-  }
-
-  /**
-   * 事件总线：用户语句难度变更 -> 清空待练队列，
-   * 下次拉取时按新难度重新规划（SentenceModule 无需依赖 UserModule）
-   */
-  @OnEvent(AppEvents.SentenceLevelChanged)
-  onSentenceLevelChanged({ userId, from, to }: SentenceLevelChangedEvent) {
-    this.logger.log(`用户 ${userId} 难度 ${from} -> ${to}，清理待练队列`);
-    return this.cleanUserQueue(userId);
   }
 
   /**

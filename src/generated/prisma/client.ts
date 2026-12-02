@@ -65,6 +65,31 @@ export type UserSentenceHistory = Prisma.UserSentenceHistoryModel
  */
 export type UserLoginHistory = Prisma.UserLoginHistoryModel
 /**
+ * Model Trophy
+ * 奖杯表
+ */
+export type Trophy = Prisma.TrophyModel
+/**
+ * Model UserTrophy
+ * 用户奖杯表
+ */
+export type UserTrophy = Prisma.UserTrophyModel
+/**
+ * Model UserMetric
+ * 用户指标表
+ */
+export type UserMetric = Prisma.UserMetricModel
+/**
+ * Model UserNotification
+ * 用户通知表
+ */
+export type UserNotification = Prisma.UserNotificationModel
+/**
+ * Model Activity
+ * 活动定义表
+ */
+export type Activity = Prisma.ActivityModel
+/**
  * Model System
  * 系统配置表
  */

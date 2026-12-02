@@ -56,6 +56,11 @@ export const ModelName = {
   AiDict: 'AiDict',
   UserSentenceHistory: 'UserSentenceHistory',
   UserLoginHistory: 'UserLoginHistory',
+  Trophy: 'Trophy',
+  UserTrophy: 'UserTrophy',
+  UserMetric: 'UserMetric',
+  UserNotification: 'UserNotification',
+  Activity: 'Activity',
   System: 'System'
 } as const
 
@@ -147,6 +152,81 @@ export const UserLoginHistoryScalarFieldEnum = {
 export type UserLoginHistoryScalarFieldEnum = (typeof UserLoginHistoryScalarFieldEnum)[keyof typeof UserLoginHistoryScalarFieldEnum]
 
 
+export const TrophyScalarFieldEnum = {
+  id: 'id',
+  trophyType: 'trophyType',
+  name: 'name',
+  desc: 'desc',
+  event: 'event',
+  threshold: 'threshold',
+  isHidden: 'isHidden',
+  status: 'status',
+  sort: 'sort',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type TrophyScalarFieldEnum = (typeof TrophyScalarFieldEnum)[keyof typeof TrophyScalarFieldEnum]
+
+
+export const UserTrophyScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  trophyId: 'trophyId',
+  trophyType: 'trophyType',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type UserTrophyScalarFieldEnum = (typeof UserTrophyScalarFieldEnum)[keyof typeof UserTrophyScalarFieldEnum]
+
+
+export const UserMetricScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  loginDays: 'loginDays',
+  lastLoginDate: 'lastLoginDate',
+  newSentenceCount: 'newSentenceCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type UserMetricScalarFieldEnum = (typeof UserMetricScalarFieldEnum)[keyof typeof UserMetricScalarFieldEnum]
+
+
+export const UserNotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  content: 'content',
+  readAt: 'readAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type UserNotificationScalarFieldEnum = (typeof UserNotificationScalarFieldEnum)[keyof typeof UserNotificationScalarFieldEnum]
+
+
+export const ActivityScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  desc: 'desc',
+  cover: 'cover',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ActivityScalarFieldEnum = (typeof ActivityScalarFieldEnum)[keyof typeof ActivityScalarFieldEnum]
+
+
 export const SystemScalarFieldEnum = {
   key: 'key',
   value: 'value'
@@ -212,6 +292,31 @@ export const UserLoginHistoryOrderByRelevanceFieldEnum = {
 } as const
 
 export type UserLoginHistoryOrderByRelevanceFieldEnum = (typeof UserLoginHistoryOrderByRelevanceFieldEnum)[keyof typeof UserLoginHistoryOrderByRelevanceFieldEnum]
+
+
+export const TrophyOrderByRelevanceFieldEnum = {
+  name: 'name',
+  desc: 'desc'
+} as const
+
+export type TrophyOrderByRelevanceFieldEnum = (typeof TrophyOrderByRelevanceFieldEnum)[keyof typeof TrophyOrderByRelevanceFieldEnum]
+
+
+export const UserNotificationOrderByRelevanceFieldEnum = {
+  title: 'title',
+  content: 'content'
+} as const
+
+export type UserNotificationOrderByRelevanceFieldEnum = (typeof UserNotificationOrderByRelevanceFieldEnum)[keyof typeof UserNotificationOrderByRelevanceFieldEnum]
+
+
+export const ActivityOrderByRelevanceFieldEnum = {
+  name: 'name',
+  desc: 'desc',
+  cover: 'cover'
+} as const
+
+export type ActivityOrderByRelevanceFieldEnum = (typeof ActivityOrderByRelevanceFieldEnum)[keyof typeof ActivityOrderByRelevanceFieldEnum]
 
 
 export const SystemOrderByRelevanceFieldEnum = {

@@ -1,17 +1,18 @@
+import { makeId } from '@/common/tools/tool';
+import { TransactionAdapter } from '@/database/transactional';
+import { User } from '@/generated/prisma/client';
+import { Transactional, TransactionHost } from '@nestjs-cls/transactional';
 import {
   BadRequestException,
   Injectable,
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PrismaService } from '../../database/prisma.service';
-import { UpdateUserDto } from './dto/update-user.dto';
-import { User } from '@/generated/prisma/client';
 import { generateCuteNickname } from 'cute-nickname';
-import { makeId } from '@/common/tools/tool';
-import { AppEvents } from '@/common/events/app-events';
-import type { SentenceLevelChangedEvent } from '@/common/events/app-events';
+import { PrismaService } from '../../database/prisma.service';
+import { SentenceService } from '../sentence/sentence.service';
+import { UserMetricService } from '../user-metric/user-metric.service';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Injectable()
 export class UserService {
@@ -19,8 +20,24 @@ export class UserService {
 
   constructor(
     private readonly prisma: PrismaService,
-    private readonly eventEmitter: EventEmitter2,
+    private readonly txHost: TransactionHost<TransactionAdapter>,
+    private readonly userMetricService: UserMetricService,
+    private readonly sentenceService: SentenceService,
   ) {}
+
+  @Transactional()
+  async onUserLogin(id: bigint, deviceInfo: string): Promise<void> {
+    // 创建登录记录
+    await this.txHost.tx.userLoginHistory.create({
+      data: {
+        userId: id,
+        deviceInfo,
+      },
+    });
+
+    // 更新指标
+    await this.userMetricService.onLoginDays(id);
+  }
 
   async findById(id: bigint) {
     const user = await this.prisma.user.findFirst({
@@ -49,6 +66,7 @@ export class UserService {
    * @param dto wechatOpenid 与 googleOpenid 必须二选一
    * @returns
    */
+  @Transactional()
   async create(dto: {
     wechatOpenid: string | null;
     googleOpenid: string | null;
@@ -62,7 +80,7 @@ export class UserService {
     }
 
     const id = makeId(12);
-    return this.prisma.user.create({
+    const user = await this.txHost.tx.user.create({
       data: {
         username: wechatOpenid !== null ? 'wechat_' + id : 'google_' + id,
         nickname: generateCuteNickname({ forcePrefix: true }),
@@ -72,6 +90,9 @@ export class UserService {
         googleOpenid,
       },
     });
+    await this.userMetricService.initMetric(user.id);
+
+    return user;
   }
 
   async update(id: bigint, dto: UpdateUserDto) {
@@ -88,34 +109,9 @@ export class UserService {
 
     // 难度真正变化时才广播，避免重复提交同一等级误清空队列
     if (user.sentenceLevel !== before.sentenceLevel) {
-      await this.emitSentenceLevelChanged(
-        id,
-        before.sentenceLevel,
-        user.sentenceLevel,
-      );
+      await this.sentenceService.cleanUserQueue(id);
     }
 
     return user;
-  }
-
-  /**
-   * 广播用户难度变更事件，由监听方（SentenceService）联动清理待练队列。
-   * 等待监听器执行完再返回，保证接口返回后队列状态已一致；
-   * 监听失败只记录日志——难度本身已落库，不应因此让请求失败。
-   */
-  private async emitSentenceLevelChanged(
-    userId: bigint,
-    from: number,
-    to: number,
-  ): Promise<void> {
-    const event: SentenceLevelChangedEvent = { userId, from, to };
-    try {
-      await this.eventEmitter.emitAsync(AppEvents.SentenceLevelChanged, event);
-    } catch (err) {
-      this.logger.error(
-        `事件 [${AppEvents.SentenceLevelChanged}] 监听器执行失败: user=${userId} ${from} -> ${to}`,
-        err instanceof Error ? err.stack : String(err),
-      );
-    }
   }
 }

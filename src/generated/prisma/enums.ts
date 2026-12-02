@@ -9,7 +9,34 @@
 * 🟢 You can import this file directly.
 */
 
+export const TrophyType = {
+  GOLD: 'GOLD',
+  SILVER: 'SILVER',
+  BRONZE: 'BRONZE'
+} as const
+
+export type TrophyType = (typeof TrophyType)[keyof typeof TrophyType]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const TrophyEventType = {
+  LOGIN_DAYS: 'LOGIN_DAYS',
+  NEW_SENTENCE_COUNT: 'NEW_SENTENCE_COUNT'
+} as const
+
+export type TrophyEventType = (typeof TrophyEventType)[keyof typeof TrophyEventType]
+
+
+export const NotificationType = {
+  SYSTEM: 'SYSTEM',
+  TROPHY_UNLOCKED: 'TROPHY_UNLOCKED'
+} as const
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
+
+
+export const TrophyStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type TrophyStatus = (typeof TrophyStatus)[keyof typeof TrophyStatus]

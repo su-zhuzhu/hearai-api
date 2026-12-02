@@ -202,6 +202,74 @@ export type BoolWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedBoolFilter<$PrismaModel>
 }
 
+export type EnumTrophyTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.TrophyType | Prisma.EnumTrophyTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TrophyType[]
+  notIn?: $Enums.TrophyType[]
+  not?: Prisma.NestedEnumTrophyTypeFilter<$PrismaModel> | $Enums.TrophyType
+}
+
+export type EnumTrophyEventTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.TrophyEventType | Prisma.EnumTrophyEventTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TrophyEventType[]
+  notIn?: $Enums.TrophyEventType[]
+  not?: Prisma.NestedEnumTrophyEventTypeFilter<$PrismaModel> | $Enums.TrophyEventType
+}
+
+export type EnumTrophyStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TrophyStatus | Prisma.EnumTrophyStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TrophyStatus[]
+  notIn?: $Enums.TrophyStatus[]
+  not?: Prisma.NestedEnumTrophyStatusFilter<$PrismaModel> | $Enums.TrophyStatus
+}
+
+export type EnumTrophyTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TrophyType | Prisma.EnumTrophyTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TrophyType[]
+  notIn?: $Enums.TrophyType[]
+  not?: Prisma.NestedEnumTrophyTypeWithAggregatesFilter<$PrismaModel> | $Enums.TrophyType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTrophyTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTrophyTypeFilter<$PrismaModel>
+}
+
+export type EnumTrophyEventTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TrophyEventType | Prisma.EnumTrophyEventTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TrophyEventType[]
+  notIn?: $Enums.TrophyEventType[]
+  not?: Prisma.NestedEnumTrophyEventTypeWithAggregatesFilter<$PrismaModel> | $Enums.TrophyEventType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTrophyEventTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTrophyEventTypeFilter<$PrismaModel>
+}
+
+export type EnumTrophyStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TrophyStatus | Prisma.EnumTrophyStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TrophyStatus[]
+  notIn?: $Enums.TrophyStatus[]
+  not?: Prisma.NestedEnumTrophyStatusWithAggregatesFilter<$PrismaModel> | $Enums.TrophyStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTrophyStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTrophyStatusFilter<$PrismaModel>
+}
+
+export type EnumNotificationTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.NotificationType | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.NotificationType[]
+  notIn?: $Enums.NotificationType[]
+  not?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel> | $Enums.NotificationType
+}
+
+export type EnumNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.NotificationType | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.NotificationType[]
+  notIn?: $Enums.NotificationType[]
+  not?: Prisma.NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.NotificationType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
+}
+
 export type NestedBigIntFilter<$PrismaModel = never> = {
   equals?: bigint | number | Prisma.BigIntFieldRefInput<$PrismaModel>
   in?: bigint[] | number[]
@@ -405,6 +473,74 @@ export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedBoolFilter<$PrismaModel>
   _max?: Prisma.NestedBoolFilter<$PrismaModel>
+}
+
+export type NestedEnumTrophyTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.TrophyType | Prisma.EnumTrophyTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TrophyType[]
+  notIn?: $Enums.TrophyType[]
+  not?: Prisma.NestedEnumTrophyTypeFilter<$PrismaModel> | $Enums.TrophyType
+}
+
+export type NestedEnumTrophyEventTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.TrophyEventType | Prisma.EnumTrophyEventTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TrophyEventType[]
+  notIn?: $Enums.TrophyEventType[]
+  not?: Prisma.NestedEnumTrophyEventTypeFilter<$PrismaModel> | $Enums.TrophyEventType
+}
+
+export type NestedEnumTrophyStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TrophyStatus | Prisma.EnumTrophyStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TrophyStatus[]
+  notIn?: $Enums.TrophyStatus[]
+  not?: Prisma.NestedEnumTrophyStatusFilter<$PrismaModel> | $Enums.TrophyStatus
+}
+
+export type NestedEnumTrophyTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TrophyType | Prisma.EnumTrophyTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TrophyType[]
+  notIn?: $Enums.TrophyType[]
+  not?: Prisma.NestedEnumTrophyTypeWithAggregatesFilter<$PrismaModel> | $Enums.TrophyType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTrophyTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTrophyTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumTrophyEventTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TrophyEventType | Prisma.EnumTrophyEventTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TrophyEventType[]
+  notIn?: $Enums.TrophyEventType[]
+  not?: Prisma.NestedEnumTrophyEventTypeWithAggregatesFilter<$PrismaModel> | $Enums.TrophyEventType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTrophyEventTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTrophyEventTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumTrophyStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TrophyStatus | Prisma.EnumTrophyStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TrophyStatus[]
+  notIn?: $Enums.TrophyStatus[]
+  not?: Prisma.NestedEnumTrophyStatusWithAggregatesFilter<$PrismaModel> | $Enums.TrophyStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTrophyStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTrophyStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumNotificationTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.NotificationType | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.NotificationType[]
+  notIn?: $Enums.NotificationType[]
+  not?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel> | $Enums.NotificationType
+}
+
+export type NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.NotificationType | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.NotificationType[]
+  notIn?: $Enums.NotificationType[]
+  not?: Prisma.NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.NotificationType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
 }
 
 

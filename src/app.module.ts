@@ -9,6 +9,14 @@ import { UserModule } from './modules/user/user.module';
 import { ConfigModule } from '@nestjs/config';
 import { SentenceModule } from './modules/sentence/sentence.module';
 import { DictModule } from './modules/dict/dict.module';
+import { ClsModule } from 'nestjs-cls';
+import { TransactionalAdapterPrisma } from '@nestjs-cls/transactional-adapter-prisma';
+import { ClsPluginTransactional } from '@nestjs-cls/transactional';
+import { PrismaModule } from './database/prisma.module';
+import { PrismaClient } from './generated/prisma/client';
+import { PrismaService } from './database/prisma.service';
+import { UserMetricModule } from './modules/user-metric/user-metric.module';
+import { TrophyModule } from './modules/trophy/trophy.module';
 
 @Module({
   imports: [
@@ -19,6 +27,24 @@ import { DictModule } from './modules/dict/dict.module';
     SentenceModule,
     DictModule,
     ConfigModule.forRoot({ isGlobal: true }),
+    PrismaModule,
+    TrophyModule,
+    UserMetricModule,
+    ClsModule.forRoot({
+      global: true,
+      middleware: {
+        mount: true,
+      },
+      plugins: [
+        new ClsPluginTransactional({
+          imports: [PrismaModule],
+          adapter: new TransactionalAdapterPrisma<PrismaClient>({
+            prismaInjectionToken: PrismaService,
+            sqlFlavor: 'mariadb',
+          }),
+        }),
+      ],
+    }),
   ],
   providers: [
     {

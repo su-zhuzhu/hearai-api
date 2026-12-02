@@ -1,17 +1,18 @@
+import { AuthUser } from '@/common/interfaces/auth-user.interface';
+import { PrismaService } from '@/database/prisma.service';
+import { User } from '@/generated/prisma/client';
+import { HttpService } from '@nestjs/axios';
 import {
   BadRequestException,
   Injectable,
   Logger,
   UnauthorizedException,
 } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { UserService } from '../user/user.service';
-import { User } from '@/generated/prisma/client';
-import { AuthUser } from '@/common/interfaces/auth-user.interface';
-import { lastValueFrom } from 'rxjs';
-import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
+import { JwtService } from '@nestjs/jwt';
 import { OAuth2Client } from 'google-auth-library';
+import { lastValueFrom } from 'rxjs';
+import { UserService } from '../user/user.service';
 import { SignInfo } from './dto/sign-info.dto';
 
 @Injectable()
@@ -23,6 +24,7 @@ export class AuthService {
   private readonly googleClient: OAuth2Client;
 
   constructor(
+    private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
     private readonly userService: UserService,
     private readonly httpService: HttpService,
@@ -32,6 +34,21 @@ export class AuthService {
     this.wechatSecret = this.configService.get('WECHAT_SECRET', '');
     this.googleClientId = this.configService.get('GOOGLE_CLIENT_ID', '');
     this.googleClient = new OAuth2Client(this.googleClientId);
+  }
+
+  /**
+   * 登录
+   * 实际上只有记录登录日志的功能
+   * @param id
+   * @param deviceInfo
+   */
+  async signInById(id: bigint, deviceInfo: string) {
+    await this.prisma.userLoginHistory.create({
+      data: {
+        userId: id,
+        deviceInfo,
+      },
+    });
   }
 
   async signUpWechat(code: string): Promise<SignInfo> {

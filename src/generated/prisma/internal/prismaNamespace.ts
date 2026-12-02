@@ -402,6 +402,11 @@ export const ModelName = {
   AiDict: 'AiDict',
   UserSentenceHistory: 'UserSentenceHistory',
   UserLoginHistory: 'UserLoginHistory',
+  Trophy: 'Trophy',
+  UserTrophy: 'UserTrophy',
+  UserMetric: 'UserMetric',
+  UserNotification: 'UserNotification',
+  Activity: 'Activity',
   System: 'System'
 } as const
 
@@ -418,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "sentence" | "aiDict" | "userSentenceHistory" | "userLoginHistory" | "system"
+    modelProps: "user" | "sentence" | "aiDict" | "userSentenceHistory" | "userLoginHistory" | "trophy" | "userTrophy" | "userMetric" | "userNotification" | "activity" | "system"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -752,6 +757,336 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Trophy: {
+      payload: Prisma.$TrophyPayload<ExtArgs>
+      fields: Prisma.TrophyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TrophyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrophyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TrophyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrophyPayload>
+        }
+        findFirst: {
+          args: Prisma.TrophyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrophyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TrophyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrophyPayload>
+        }
+        findMany: {
+          args: Prisma.TrophyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrophyPayload>[]
+        }
+        create: {
+          args: Prisma.TrophyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrophyPayload>
+        }
+        createMany: {
+          args: Prisma.TrophyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.TrophyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrophyPayload>
+        }
+        update: {
+          args: Prisma.TrophyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrophyPayload>
+        }
+        deleteMany: {
+          args: Prisma.TrophyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TrophyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.TrophyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrophyPayload>
+        }
+        aggregate: {
+          args: Prisma.TrophyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrophy>
+        }
+        groupBy: {
+          args: Prisma.TrophyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrophyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TrophyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrophyCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserTrophy: {
+      payload: Prisma.$UserTrophyPayload<ExtArgs>
+      fields: Prisma.UserTrophyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserTrophyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserTrophyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserTrophyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserTrophyPayload>
+        }
+        findFirst: {
+          args: Prisma.UserTrophyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserTrophyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserTrophyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserTrophyPayload>
+        }
+        findMany: {
+          args: Prisma.UserTrophyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserTrophyPayload>[]
+        }
+        create: {
+          args: Prisma.UserTrophyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserTrophyPayload>
+        }
+        createMany: {
+          args: Prisma.UserTrophyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.UserTrophyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserTrophyPayload>
+        }
+        update: {
+          args: Prisma.UserTrophyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserTrophyPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserTrophyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserTrophyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.UserTrophyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserTrophyPayload>
+        }
+        aggregate: {
+          args: Prisma.UserTrophyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserTrophy>
+        }
+        groupBy: {
+          args: Prisma.UserTrophyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserTrophyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserTrophyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserTrophyCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserMetric: {
+      payload: Prisma.$UserMetricPayload<ExtArgs>
+      fields: Prisma.UserMetricFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserMetricFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserMetricPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserMetricFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserMetricPayload>
+        }
+        findFirst: {
+          args: Prisma.UserMetricFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserMetricPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserMetricFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserMetricPayload>
+        }
+        findMany: {
+          args: Prisma.UserMetricFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserMetricPayload>[]
+        }
+        create: {
+          args: Prisma.UserMetricCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserMetricPayload>
+        }
+        createMany: {
+          args: Prisma.UserMetricCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.UserMetricDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserMetricPayload>
+        }
+        update: {
+          args: Prisma.UserMetricUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserMetricPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserMetricDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserMetricUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.UserMetricUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserMetricPayload>
+        }
+        aggregate: {
+          args: Prisma.UserMetricAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserMetric>
+        }
+        groupBy: {
+          args: Prisma.UserMetricGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserMetricGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserMetricCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserMetricCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserNotification: {
+      payload: Prisma.$UserNotificationPayload<ExtArgs>
+      fields: Prisma.UserNotificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserNotificationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserNotificationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserNotificationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserNotificationPayload>
+        }
+        findFirst: {
+          args: Prisma.UserNotificationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserNotificationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserNotificationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserNotificationPayload>
+        }
+        findMany: {
+          args: Prisma.UserNotificationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserNotificationPayload>[]
+        }
+        create: {
+          args: Prisma.UserNotificationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserNotificationPayload>
+        }
+        createMany: {
+          args: Prisma.UserNotificationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.UserNotificationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserNotificationPayload>
+        }
+        update: {
+          args: Prisma.UserNotificationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserNotificationPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserNotificationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserNotificationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.UserNotificationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserNotificationPayload>
+        }
+        aggregate: {
+          args: Prisma.UserNotificationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserNotification>
+        }
+        groupBy: {
+          args: Prisma.UserNotificationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserNotificationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserNotificationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserNotificationCountAggregateOutputType> | number
+        }
+      }
+    }
+    Activity: {
+      payload: Prisma.$ActivityPayload<ExtArgs>
+      fields: Prisma.ActivityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ActivityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ActivityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityPayload>
+        }
+        findFirst: {
+          args: Prisma.ActivityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ActivityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityPayload>
+        }
+        findMany: {
+          args: Prisma.ActivityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityPayload>[]
+        }
+        create: {
+          args: Prisma.ActivityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityPayload>
+        }
+        createMany: {
+          args: Prisma.ActivityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ActivityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityPayload>
+        }
+        update: {
+          args: Prisma.ActivityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityPayload>
+        }
+        deleteMany: {
+          args: Prisma.ActivityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ActivityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ActivityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityPayload>
+        }
+        aggregate: {
+          args: Prisma.ActivityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateActivity>
+        }
+        groupBy: {
+          args: Prisma.ActivityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ActivityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ActivityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ActivityCountAggregateOutputType> | number
+        }
+      }
+    }
     System: {
       payload: Prisma.$SystemPayload<ExtArgs>
       fields: Prisma.SystemFieldRefs
@@ -929,6 +1264,81 @@ export const UserLoginHistoryScalarFieldEnum = {
 export type UserLoginHistoryScalarFieldEnum = (typeof UserLoginHistoryScalarFieldEnum)[keyof typeof UserLoginHistoryScalarFieldEnum]
 
 
+export const TrophyScalarFieldEnum = {
+  id: 'id',
+  trophyType: 'trophyType',
+  name: 'name',
+  desc: 'desc',
+  event: 'event',
+  threshold: 'threshold',
+  isHidden: 'isHidden',
+  status: 'status',
+  sort: 'sort',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type TrophyScalarFieldEnum = (typeof TrophyScalarFieldEnum)[keyof typeof TrophyScalarFieldEnum]
+
+
+export const UserTrophyScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  trophyId: 'trophyId',
+  trophyType: 'trophyType',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type UserTrophyScalarFieldEnum = (typeof UserTrophyScalarFieldEnum)[keyof typeof UserTrophyScalarFieldEnum]
+
+
+export const UserMetricScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  loginDays: 'loginDays',
+  lastLoginDate: 'lastLoginDate',
+  newSentenceCount: 'newSentenceCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type UserMetricScalarFieldEnum = (typeof UserMetricScalarFieldEnum)[keyof typeof UserMetricScalarFieldEnum]
+
+
+export const UserNotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  content: 'content',
+  readAt: 'readAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type UserNotificationScalarFieldEnum = (typeof UserNotificationScalarFieldEnum)[keyof typeof UserNotificationScalarFieldEnum]
+
+
+export const ActivityScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  desc: 'desc',
+  cover: 'cover',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ActivityScalarFieldEnum = (typeof ActivityScalarFieldEnum)[keyof typeof ActivityScalarFieldEnum]
+
+
 export const SystemScalarFieldEnum = {
   key: 'key',
   value: 'value'
@@ -996,6 +1406,31 @@ export const UserLoginHistoryOrderByRelevanceFieldEnum = {
 export type UserLoginHistoryOrderByRelevanceFieldEnum = (typeof UserLoginHistoryOrderByRelevanceFieldEnum)[keyof typeof UserLoginHistoryOrderByRelevanceFieldEnum]
 
 
+export const TrophyOrderByRelevanceFieldEnum = {
+  name: 'name',
+  desc: 'desc'
+} as const
+
+export type TrophyOrderByRelevanceFieldEnum = (typeof TrophyOrderByRelevanceFieldEnum)[keyof typeof TrophyOrderByRelevanceFieldEnum]
+
+
+export const UserNotificationOrderByRelevanceFieldEnum = {
+  title: 'title',
+  content: 'content'
+} as const
+
+export type UserNotificationOrderByRelevanceFieldEnum = (typeof UserNotificationOrderByRelevanceFieldEnum)[keyof typeof UserNotificationOrderByRelevanceFieldEnum]
+
+
+export const ActivityOrderByRelevanceFieldEnum = {
+  name: 'name',
+  desc: 'desc',
+  cover: 'cover'
+} as const
+
+export type ActivityOrderByRelevanceFieldEnum = (typeof ActivityOrderByRelevanceFieldEnum)[keyof typeof ActivityOrderByRelevanceFieldEnum]
+
+
 export const SystemOrderByRelevanceFieldEnum = {
   key: 'key',
   value: 'value'
@@ -1042,6 +1477,34 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'TrophyType'
+ */
+export type EnumTrophyTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TrophyType'>
+    
+
+
+/**
+ * Reference to a field of type 'TrophyEventType'
+ */
+export type EnumTrophyEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TrophyEventType'>
+    
+
+
+/**
+ * Reference to a field of type 'TrophyStatus'
+ */
+export type EnumTrophyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TrophyStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'NotificationType'
+ */
+export type EnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType'>
     
 
 
@@ -1207,6 +1670,11 @@ export type GlobalOmitConfig = {
   aiDict?: Prisma.AiDictOmit
   userSentenceHistory?: Prisma.UserSentenceHistoryOmit
   userLoginHistory?: Prisma.UserLoginHistoryOmit
+  trophy?: Prisma.TrophyOmit
+  userTrophy?: Prisma.UserTrophyOmit
+  userMetric?: Prisma.UserMetricOmit
+  userNotification?: Prisma.UserNotificationOmit
+  activity?: Prisma.ActivityOmit
   system?: Prisma.SystemOmit
 }
 

@@ -7,6 +7,15 @@
 export const AppEvents = {
   /** 用户语句难度发生变更 */
   SentenceLevelChanged: 'user.sentence_level.changed',
+  /** 用户登录 */
+  UserLogin: 'user.login',
+} as const;
+
+export const TrophyEvents = {
+  /** 用户语句难度发生变更 */
+  LoginDays: 'user.login_days.changed',
+  /** 用户登录 */
+  NewSentenceCount: 'user.sentence_count',
 } as const;
 
 export type AppEventName = (typeof AppEvents)[keyof typeof AppEvents];
@@ -17,4 +26,8 @@ export interface SentenceLevelChangedEvent {
   from: number;
   /** 变更后难度 */
   to: number;
+}
+
+export interface UserLoginEvent {
+  userId: bigint;
 }

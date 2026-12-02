@@ -1,3 +1,4 @@
+import { UserService } from '@/modules/user/user.service';
 import {
   CanActivate,
   ExecutionContext,
@@ -7,15 +8,16 @@ import {
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import type { Request } from 'express';
+import { TOKEN_KEY } from '../constants/constants';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 import { AuthUser } from '../interfaces/auth-user.interface';
-import { TOKEN_KEY } from '../constants/constants';
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
   constructor(
     private jwtService: JwtService,
     private reflector: Reflector,
+    private readonly userService: UserService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -34,6 +36,8 @@ export class JwtAuthGuard implements CanActivate {
 
     try {
       const payload: AuthUser = await this.jwtService.verifyAsync(token);
+      // 校验数据库
+      await this.userService.findById(BigInt(payload.userId));
       request['user'] = payload;
     } catch {
       throw new UnauthorizedException('登录已过期，请重新登录');
