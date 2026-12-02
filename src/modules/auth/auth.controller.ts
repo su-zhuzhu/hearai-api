@@ -31,6 +31,7 @@ export class AuthController {
     return this.authService.signUpWechat(body.code);
   }
 
+  @Public()
   @Post('sign-up-google')
   async signUpGoogle(
     @Body()

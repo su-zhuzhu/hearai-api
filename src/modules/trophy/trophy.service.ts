@@ -8,6 +8,7 @@ import {
 import { Transactional, TransactionHost } from '@nestjs-cls/transactional';
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
+import { TrophyCount, TrophyDto } from './dto/trophy.dto';
 
 @Injectable()
 export class TrophyService {
@@ -108,24 +109,12 @@ export class TrophyService {
    * 获取我的奖杯数量
    * @param userId
    */
-  async getMyTrophyCount(userId: bigint) {
-    const trophiesData: {
-      trophyType: TrophyType;
-      count: number;
-    }[] = [
-      {
-        trophyType: TrophyType.GOLD,
-        count: 0,
-      },
-      {
-        trophyType: TrophyType.SILVER,
-        count: 0,
-      },
-      {
-        trophyType: TrophyType.BRONZE,
-        count: 0,
-      },
-    ];
+  async getMyTrophyCount(userId: bigint): Promise<TrophyCount> {
+    const data = {
+      [TrophyType.GOLD]: 0,
+      [TrophyType.SILVER]: 0,
+      [TrophyType.BRONZE]: 0,
+    };
     const userTrophyGroupData = await this.prisma.userTrophy.groupBy({
       by: ['trophyType'],
       where: {
@@ -135,13 +124,10 @@ export class TrophyService {
         id: true,
       },
     });
-    const userTrophyGroupMap = new Map(
-      userTrophyGroupData.map((v) => [v.trophyType, v]),
-    );
-    for (const trophyData of trophiesData) {
-      const trophyCountData = userTrophyGroupMap.get(trophyData.trophyType);
-      trophyData.count = trophyCountData?._count.id ?? 0;
+    for (const trophyData of userTrophyGroupData) {
+      data[trophyData.trophyType] = trophyData._count.id;
     }
+    return data;
   }
 
   /**
@@ -149,7 +135,7 @@ export class TrophyService {
    * @param userId
    * @returns
    */
-  async getMyTrophies(userId: bigint) {
+  async getMyTrophies(userId: bigint): Promise<TrophyDto[]> {
     const metric = await this.prisma.userMetric.findFirst({
       where: { userId },
     });
@@ -157,16 +143,7 @@ export class TrophyService {
       return [];
     }
 
-    const res: {
-      trophyType: TrophyType;
-      name: string;
-      desc: string;
-      progress: number;
-      threshold: number;
-      isHidden: boolean;
-      isFinished: boolean;
-      finishedAt: Date | null;
-    }[] = [];
+    const res: TrophyDto[] = [];
     const activeTrophies = await this.prisma.trophy.findMany({
       where: {
         status: TrophyStatus.ACTIVE,
