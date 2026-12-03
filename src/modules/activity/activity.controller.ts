@@ -12,6 +12,11 @@ export class ActivityController {
   async getAvailableActivities(
     @CurrUser() authUser: AuthUser,
   ): Promise<ActivityDto[]> {
-    return this.activityService.getAvailableActivities(BigInt(authUser.userId));
+    return this.activityService.getActivities(BigInt(authUser.userId), false);
+  }
+
+  @Get()
+  async getActivities(@CurrUser() authUser: AuthUser): Promise<ActivityDto[]> {
+    return this.activityService.getActivities(BigInt(authUser.userId));
   }
 }

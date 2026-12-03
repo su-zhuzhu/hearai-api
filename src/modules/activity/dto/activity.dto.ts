@@ -6,4 +6,6 @@ export interface ActivityDto {
   endDate: Date | null;
   sentenceCount: number;
   learntCount: number;
+  // 今天是否可用
+  isAvailable: boolean;
 }

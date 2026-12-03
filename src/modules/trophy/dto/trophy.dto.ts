@@ -14,4 +14,8 @@ export interface TrophyDto {
   isHidden: boolean;
   isFinished: boolean;
   finishedAt: Date | null;
+  // 排序 升序 无视奖杯类型
+  sort: number;
+  // 奖杯完成率 0-10000 10000为100%
+  completionRate: number;
 }

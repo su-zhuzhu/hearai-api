@@ -237,6 +237,22 @@ model Activity {
   @@map("activities")
 }
 
+/// 用户活动表
+model UserActivity {
+  id             BigInt @id @default(autoincrement()) @db.UnsignedBigInt
+  userId         BigInt @map("user_id") @db.UnsignedBigInt
+  activityId     BigInt @map("activity_id") @db.UnsignedBigInt
+  collectedCount Int    @default(0) @map("collected_count") @db.UnsignedInt
+
+  createdAt DateTime  @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+  deletedAt DateTime? @map("deleted_at") @db.DateTime(0)
+
+  @@unique([userId, activityId])
+  @@unique([id])
+  @@map("user_activities")
+}
+
 /// 系统配置表
 model System {
   key   String @db.VarChar(255)

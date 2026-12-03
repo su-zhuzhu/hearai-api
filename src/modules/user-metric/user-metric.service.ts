@@ -30,13 +30,33 @@ export class UserMetricService {
   async onLoginDays(userId: bigint): Promise<void> {
     const today = Number(format(new Date(), 'yyyyMMdd'));
 
-    const metric = await this.txHost.tx.userMetric.update({
+    await this.txHost.tx.userMetric.updateMany({
       where: { userId, lastLoginDate: { not: today } },
       data: {
         loginDays: {
           increment: 1,
         },
         lastLoginDate: today,
+      },
+    });
+    const metric = await this.txHost.tx.userMetric.findUniqueOrThrow({
+      where: { userId },
+    });
+
+    await this.trophyService.checkGrant(userId, {
+      loginDays: metric.loginDays,
+      newSentenceCount: metric.newSentenceCount,
+    });
+  }
+
+  @Transactional()
+  async onNewSentenceCount(userId: bigint): Promise<void> {
+    const metric = await this.txHost.tx.userMetric.update({
+      where: { userId },
+      data: {
+        newSentenceCount: {
+          increment: 1,
+        },
       },
     });
 

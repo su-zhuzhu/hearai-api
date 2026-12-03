@@ -9,6 +9,7 @@ import { Transactional, TransactionHost } from '@nestjs-cls/transactional';
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { TrophyCount, TrophyDto } from './dto/trophy.dto';
+import { getMap } from '@/common/tools/tool';
 
 @Injectable()
 export class TrophyService {
@@ -35,6 +36,9 @@ export class TrophyService {
         status: TrophyStatus.ACTIVE,
       },
     });
+    if (activeTrophies.length === 0) {
+      return;
+    }
     const userTrophies = await this.txHost.tx.userTrophy.findMany({
       where: {
         userId,
@@ -144,11 +148,14 @@ export class TrophyService {
     }
 
     const res: TrophyDto[] = [];
+
+    // 获取奖杯列表
     const activeTrophies = await this.prisma.trophy.findMany({
       where: {
         status: TrophyStatus.ACTIVE,
       },
     });
+    // 获取我的奖杯
     const userTrophies = await this.prisma.userTrophy.findMany({
       where: {
         userId,
@@ -157,8 +164,28 @@ export class TrophyService {
     const userTrophyMap = new Map(
       userTrophies.map((v) => [v.trophyId.toString(), v]),
     );
+
+    // 用户总数
+    const totalUserCount = await this.prisma.user.count();
+    // 每个奖杯对应已经获得的用户数
+    const trophyUserCounts = await this.prisma.userTrophy.groupBy({
+      _count: {
+        userId: true,
+      },
+      by: ['trophyId'],
+    });
+    const trophyUserCountsMap = getMap(trophyUserCounts, 'trophyId');
+
     for (const trophy of activeTrophies) {
       const userTrophy = userTrophyMap.get(trophy.id.toString());
+
+      // 奖杯拥有率 (全体用户)
+      const trophyUserCount =
+        trophyUserCountsMap.get(trophy.id)?._count.userId ?? 0;
+      const completionRate = Math.floor(
+        (trophyUserCount / totalUserCount) * 10000,
+      );
+
       /**
        * 已获得奖杯
        */
@@ -173,6 +200,8 @@ export class TrophyService {
           isHidden: false,
           isFinished: true,
           finishedAt: userTrophy.createdAt,
+          sort: trophy.sort,
+          completionRate,
         });
         continue;
       }
@@ -188,13 +217,15 @@ export class TrophyService {
       }
       res.push({
         trophyType: trophy.trophyType,
-        name: trophy.name,
-        desc: trophy.desc,
-        progress,
-        threshold: trophy.threshold,
+        name: trophy.isHidden ? '-' : trophy.name,
+        desc: trophy.isHidden ? '-' : trophy.desc,
+        progress: trophy.isHidden ? 0 : progress,
+        threshold: trophy.isHidden ? 0 : trophy.threshold,
         isHidden: trophy.isHidden,
         isFinished: false,
         finishedAt: null,
+        sort: trophy.sort,
+        completionRate,
       });
     }
     return res;
