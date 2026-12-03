@@ -4,6 +4,6 @@ export class UpdateUserDto {
   @IsOptional()
   @IsNumber()
   @Min(0)
-  @Max(4)
+  @Max(5)
   sentenceLevel?: number | null;
 }
