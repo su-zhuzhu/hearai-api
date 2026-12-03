@@ -23,6 +23,7 @@ export class UserActivityService {
           sentence: {
             activityId,
           },
+          isReviewed: false,
         },
       });
     const collectedCount = collectedActivitySentenceCounts.length;

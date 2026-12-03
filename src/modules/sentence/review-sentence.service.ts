@@ -41,7 +41,7 @@ export class ReviewSentenceService {
   async pickReviewSentences(
     userId: bigint,
     limit: number,
-  ): Promise<{ sentenceId: bigint; speaker: string }[]> {
+  ): Promise<{ sentenceId: bigint; isReviewed: boolean; speaker: string }[]> {
     // 获取最近的语句复习记录
     const histories = await this.prisma.userSentenceHistory.findMany({
       where: {
@@ -69,6 +69,7 @@ export class ReviewSentenceService {
 
     return rankedSentences.slice(0, limit).map((sentence) => ({
       sentenceId: sentence.sentenceId,
+      isReviewed: true,
       // 优先推送没听过没错过的Speaker
       speaker: sample(
         without(Object.values(SPEAKERS), sentence.strangeSpeaker),

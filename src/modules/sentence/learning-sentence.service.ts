@@ -21,7 +21,7 @@ export class LearningSentenceService {
     userId: bigint,
     sentenceLevel: number,
     learningWordCount: number,
-  ): Promise<{ sentenceId: bigint; speaker: string }[]> {
+  ): Promise<{ sentenceId: bigint; isReviewed: boolean; speaker: string }[]> {
     // 从未学习过的语句数量
     const count = await this.prisma.sentence.count({
       where: {
@@ -76,6 +76,7 @@ export class LearningSentenceService {
       );
       return learningSentences.map((sentence) => ({
         sentenceId: sentence.sentenceId,
+        isReviewed: false,
         speaker: sentence.speaker, // 直接返回最容易出错的 Speaker
       }));
     }
@@ -113,6 +114,7 @@ export class LearningSentenceService {
     ]).slice(0, learningWordCount);
     return learningSentences.map((sentence) => ({
       sentenceId: sentence.id,
+      isReviewed: false,
       speaker: sentence.speaker,
     }));
   }

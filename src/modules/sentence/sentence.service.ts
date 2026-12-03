@@ -174,7 +174,7 @@ export class SentenceService {
    */
   private async createUserSentenceHistories(
     userId: bigint,
-    sentences: { sentenceId: bigint; speaker: string }[],
+    sentences: { sentenceId: bigint; isReviewed: boolean; speaker: string }[],
   ): Promise<bigint[]> {
     const ids: bigint[] = [];
     await this.prisma.$transaction(async (tx) => {
@@ -187,6 +187,7 @@ export class SentenceService {
             isFinished: false,
             hintCount: 0,
             thinkingTime: 0,
+            isReviewed: sentences[i].isReviewed,
           },
         });
         ids.push(model.id);
@@ -206,7 +207,7 @@ export class SentenceService {
     userId: bigint,
     sentenceLevel: number,
     planCount: number,
-  ): Promise<{ sentenceId: bigint; speaker: string }[]> {
+  ): Promise<{ sentenceId: bigint; isReviewed: boolean; speaker: string }[]> {
     const reviewRatio = 0.3; // 复习比例
     const reviewCount = Math.floor(planCount * reviewRatio); // 先保证复习的数量，剩下的都是学习数量
 

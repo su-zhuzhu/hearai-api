@@ -107,7 +107,10 @@ model UserSentenceHistory {
   hintCount    Int     @map("hint_count") @db.UnsignedTinyInt
   thinkingTime Int     @map("thinking_time") @db.UnsignedInt
   isFinished   Boolean @map("is_finished") @db.UnsignedTinyInt
-  speaker      String  @db.VarChar(20)
+  // 是否是复习语句 false=新学习 true=复习
+  isReviewed   Boolean @default(false) @map("is_reviewed") @db.UnsignedTinyInt
+
+  speaker String @db.VarChar(20)
 
   createdAt DateTime  @default(now()) @map("created_at") @db.DateTime(0)
   updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)

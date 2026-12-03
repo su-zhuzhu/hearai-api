@@ -45,11 +45,16 @@ export class SentenceReportService {
       },
     );
 
-    // 更新 UserMetric
-    await this.userMetricService.onNewSentenceCount(userId);
+    // 更新 UserMetric (新语句)
+    if (!userSentenceHistory.isReviewed) {
+      await this.userMetricService.onNewSentenceCount(userId);
+    }
 
-    // 更新 UserActivity
-    if (userSentenceHistory.sentence.activityId != null) {
+    // 更新 UserActivity (语句是活动语句，且是第一次学习)
+    if (
+      userSentenceHistory.sentence.activityId != null &&
+      !userSentenceHistory.isReviewed
+    ) {
       await this.userActivityService.updateCollectedCount(
         userId,
         userSentenceHistory.sentence.activityId,
