@@ -19,6 +19,11 @@ async function bootstrap() {
     }),
   );
 
+  app.enableCors({
+    origin: ['http://localhost:5173', 'https://zhuzhu.website'],
+    credentials: true,
+  });
+
   const port = process.env.PORT ?? 3000;
   await app.listen(port);
   console.log(`🚀 HearAI API running on http://localhost:${port}`);
