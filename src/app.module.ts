@@ -1,23 +1,25 @@
+import { ClsPluginTransactional } from '@nestjs-cls/transactional';
+import { TransactionalAdapterPrisma } from '@nestjs-cls/transactional-adapter-prisma';
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
+import { ClsModule } from 'nestjs-cls';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
-import { AuthModule } from './modules/auth/auth.module';
-import { UserModule } from './modules/user/user.module';
-import { ConfigModule } from '@nestjs/config';
-import { SentenceModule } from './modules/sentence/sentence.module';
-import { DictModule } from './modules/dict/dict.module';
-import { ClsModule } from 'nestjs-cls';
-import { TransactionalAdapterPrisma } from '@nestjs-cls/transactional-adapter-prisma';
-import { ClsPluginTransactional } from '@nestjs-cls/transactional';
 import { PrismaModule } from './database/prisma.module';
-import { PrismaClient } from './generated/prisma/client';
 import { PrismaService } from './database/prisma.service';
-import { UserMetricModule } from './modules/user-metric/user-metric.module';
-import { TrophyModule } from './modules/trophy/trophy.module';
+import { PrismaClient } from './generated/prisma/client';
 import { ActivityModule } from './modules/activity/activity.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { DictModule } from './modules/dict/dict.module';
+import { SentenceModule } from './modules/sentence/sentence.module';
+import { StatModule } from './modules/stat/stat.module';
+import { TrophyModule } from './modules/trophy/trophy.module';
+import { UserMetricModule } from './modules/user-metric/user-metric.module';
+import { UserModule } from './modules/user/user.module';
+import { CacheModule } from '@nestjs/cache-manager';
 
 @Module({
   imports: [
@@ -32,6 +34,8 @@ import { ActivityModule } from './modules/activity/activity.module';
     TrophyModule,
     UserMetricModule,
     ActivityModule,
+    StatModule,
+    CacheModule.register({ isGlobal: true }),
     ClsModule.forRoot({
       global: true,
       middleware: {
