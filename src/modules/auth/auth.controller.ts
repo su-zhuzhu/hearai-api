@@ -4,10 +4,14 @@ import type { AuthUser } from '@/common/interfaces/auth-user.interface';
 import { Body, Controller, Post } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { SignInfo } from './dto/sign-info.dto';
+import { UserService } from '../user/user.service';
 
 @Controller('api/auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly userService: UserService,
+  ) {}
 
   @Post('sign-in')
   async signIn(
@@ -17,7 +21,10 @@ export class AuthController {
     },
     @CurrUser() authUser: AuthUser,
   ): Promise<void> {
-    await this.authService.signInById(BigInt(authUser.userId), body.deviceInfo);
+    await this.userService.onUserLogin(
+      BigInt(authUser.userId),
+      body.deviceInfo,
+    );
   }
 
   @Public()

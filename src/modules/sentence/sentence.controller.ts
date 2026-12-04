@@ -3,11 +3,15 @@ import { CurrUser } from '../../common/decorators/current-user.decorator';
 import type { AuthUser } from '../../common/interfaces/auth-user.interface';
 import { ReportSentenceHistoryDto } from './dto/report-sentence-history.dto';
 import { UserSentenceHistoryDto } from './dto/sentence.dto';
+import { SentenceReportService } from './sentence-report.service';
 import { SentenceService } from './sentence.service';
 
 @Controller('api/sentences')
 export class SentenceController {
-  constructor(private readonly sentenceService: SentenceService) {}
+  constructor(
+    private readonly sentenceService: SentenceService,
+    private readonly sentenceReportService: SentenceReportService,
+  ) {}
 
   @Get()
   async getSentences(
@@ -28,6 +32,6 @@ export class SentenceController {
     @Body() body: ReportSentenceHistoryDto,
     @CurrUser() authUser: AuthUser,
   ): Promise<void> {
-    await this.sentenceService.report(body, BigInt(authUser.userId));
+    await this.sentenceReportService.report(body, BigInt(authUser.userId));
   }
 }

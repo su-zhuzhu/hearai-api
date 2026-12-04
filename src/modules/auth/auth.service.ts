@@ -36,21 +36,6 @@ export class AuthService {
     this.googleClient = new OAuth2Client(this.googleClientId);
   }
 
-  /**
-   * 登录
-   * 实际上只有记录登录日志的功能
-   * @param id
-   * @param deviceInfo
-   */
-  async signInById(id: bigint, deviceInfo: string) {
-    await this.prisma.userLoginHistory.create({
-      data: {
-        userId: id,
-        deviceInfo,
-      },
-    });
-  }
-
   async signUpWechat(code: string): Promise<SignInfo> {
     if (code == null || code === '') {
       throw new BadRequestException('微信授权码不能为空');

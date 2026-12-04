@@ -1,7 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { WordTokenizer } from 'natural';
 import { PrismaService } from '../../database/prisma.service';
-import { ReportSentenceHistoryDto } from './dto/report-sentence-history.dto';
 import { UserSentenceHistoryDto } from './dto/sentence.dto';
 import { LearningSentenceService } from './learning-sentence.service';
 import { ReviewSentenceService } from './review-sentence.service';
@@ -140,29 +139,6 @@ export class SentenceService {
         translation: v.translation,
         pronUrl: pronUrl || null,
       };
-    });
-  }
-
-  /**
-   * 汇报语句情况
-   * @param id
-   * @param dto
-   * @param userId
-   * @returns
-   */
-  async report(dto: ReportSentenceHistoryDto, userId: bigint): Promise<void> {
-    // 更新用户语句历史
-    await this.prisma.userSentenceHistory.update({
-      where: {
-        id: BigInt(dto.taskId),
-        userId,
-        isFinished: false,
-      },
-      data: {
-        isFinished: true,
-        hintCount: dto.hintCount,
-        thinkingTime: dto.thinkingTime,
-      },
     });
   }
 

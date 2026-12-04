@@ -1,10 +1,10 @@
+import { TransactionAdapter } from '@/database/transactional';
+import { Transactional, TransactionHost } from '@nestjs-cls/transactional';
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
-import { ReportSentenceHistoryDto } from './dto/report-sentence-history.dto';
-import { UserMetricService } from '../user-metric/user-metric.service';
-import { Transactional, TransactionHost } from '@nestjs-cls/transactional';
-import { TransactionAdapter } from '@/database/transactional';
 import { UserActivityService } from '../activity/user-activity.service';
+import { UserMetricService } from '../user-metric/user-metric.service';
+import { ReportSentenceHistoryDto } from './dto/report-sentence-history.dto';
 
 @Injectable()
 export class SentenceReportService {
