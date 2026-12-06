@@ -1,6 +1,6 @@
 import { makeId } from '@/common/tools/tool';
 import { TransactionAdapter } from '@/database/transactional';
-import { User } from '@/generated/prisma/client';
+import { LearningPreference, User } from '@/generated/prisma/client';
 import { Transactional, TransactionHost } from '@nestjs-cls/transactional';
 import {
   BadRequestException,
@@ -86,6 +86,7 @@ export class UserService {
         nickname: generateCuteNickname({ forcePrefix: true }),
         // 新用户默认难度
         sentenceLevel: 0,
+        learningPreference: LearningPreference.BALANCE,
         wechatOpenid,
         googleOpenid,
       },
@@ -103,6 +104,9 @@ export class UserService {
       data: {
         ...(dto.sentenceLevel != null
           ? { sentenceLevel: dto.sentenceLevel }
+          : {}),
+        ...(dto.learningPreference != null
+          ? { learningPreference: dto.learningPreference }
           : {}),
       },
     });

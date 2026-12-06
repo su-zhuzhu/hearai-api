@@ -1,5 +1,7 @@
+import { getMap } from '@/common/tools/tool';
+import { tokenizeWords } from '@/common/tools/word-tokenizer';
+import { LearningPreference } from '@/generated/prisma/client';
 import { Injectable, Logger } from '@nestjs/common';
-import { WordTokenizer } from 'natural';
 import { PrismaService } from '../../database/prisma.service';
 import { UserSentenceHistoryDto } from './dto/sentence.dto';
 import { LearningSentenceService } from './learning-sentence.service';
@@ -9,7 +11,6 @@ import { SentencePronService } from './sentence-pron.service';
 @Injectable()
 export class SentenceService {
   private readonly logger = new Logger(SentenceService.name);
-  private readonly tokenizer = new WordTokenizer();
 
   constructor(
     private readonly prisma: PrismaService,
@@ -31,7 +32,11 @@ export class SentenceService {
     });
 
     // 按需 推动下一批次语句生成
-    await this.getPlannedNext(userId, user.sentenceLevel);
+    await this.getPlannedNext(
+      userId,
+      user.sentenceLevel,
+      user.learningPreference,
+    );
 
     const userSentenceHistories =
       await this.prisma.userSentenceHistory.findMany({
@@ -51,6 +56,7 @@ export class SentenceService {
         words: v.sentence.words,
         translation: v.sentence.translation,
         speakers: v.sentence.speakers?.split(',') ?? [],
+        activityId: v.sentence.activityId,
       })),
     );
   }
@@ -68,7 +74,11 @@ export class SentenceService {
     });
 
     // 按需 推动下一批次语句生成
-    const historyIds = await this.getPlannedNext(userId, user.sentenceLevel);
+    const historyIds = await this.getPlannedNext(
+      userId,
+      user.sentenceLevel,
+      user.learningPreference,
+    );
     if (historyIds.length === 0) {
       return [];
     }
@@ -94,6 +104,7 @@ export class SentenceService {
         words: v.sentence.words,
         translation: v.sentence.translation,
         speakers: v.sentence.speakers?.split(',') ?? [],
+        activityId: v.sentence.activityId,
       })),
     );
   }
@@ -110,8 +121,10 @@ export class SentenceService {
       words: string;
       translation: string;
       speakers: string[];
+      activityId: bigint | null;
     }[],
   ): Promise<UserSentenceHistoryDto[]> {
+    // 批量取发音URL
     const pronUrls: { sentenceId: bigint; pronUrl: string | null }[] = [];
     await Promise.all(
       data.map(async (v) => {
@@ -125,19 +138,31 @@ export class SentenceService {
       }),
     );
 
+    const activityIds = data.map((v) => v.activityId).filter((v) => v != null);
+    const activities = await this.prisma.activity.findMany({
+      where: {
+        id: {
+          in: activityIds,
+        },
+      },
+    });
+    const activitiesMap = getMap(activities, 'id');
+
     return data.map((v) => {
-      const tokenizeWords = this.tokenizer
-        .tokenize(v.words)
-        .map((v) => v.toLowerCase());
+      const words = tokenizeWords(v.words);
 
       const pronUrl = pronUrls.find(
         (pronUrl) => pronUrl.sentenceId === v.sentenceId,
       )?.pronUrl;
       return {
         taskId: v.id.toString(),
-        tokenizeWords,
+        tokenizeWords: words,
         translation: v.translation,
         pronUrl: pronUrl || null,
+        activityCover:
+          v.activityId == null
+            ? null
+            : (activitiesMap.get(v.activityId)?.cover ?? null),
       };
     });
   }
@@ -183,8 +208,16 @@ export class SentenceService {
     userId: bigint,
     sentenceLevel: number,
     planCount: number,
+    userLearningPreference: LearningPreference,
   ): Promise<{ sentenceId: bigint; isReviewed: boolean; speaker: string }[]> {
-    const reviewRatio = 0.3; // 复习比例
+    // 复习比例
+    const reviewRatio = (
+      {
+        [LearningPreference.MORE_NEW]: 0.1,
+        [LearningPreference.MORE_REVIEW]: 0.5,
+        [LearningPreference.BALANCE]: 0.3,
+      } satisfies Record<LearningPreference, number>
+    )[userLearningPreference];
     const reviewCount = Math.floor(planCount * reviewRatio); // 先保证复习的数量，剩下的都是学习数量
 
     const r = await this.reviewSentenceService.pickReviewSentences(
@@ -214,6 +247,7 @@ export class SentenceService {
   private async getPlannedNext(
     userId: bigint,
     sentenceLevel: number,
+    userLearningPreference: LearningPreference,
   ): Promise<bigint[]> {
     const PLAN_BATCH_COUNT = 10; // 每批次需要规划的语句数量
 
@@ -230,6 +264,7 @@ export class SentenceService {
         userId,
         sentenceLevel,
         PLAN_BATCH_COUNT,
+        userLearningPreference,
       );
       // 写入数据库
       return this.createUserSentenceHistories(userId, sentences);

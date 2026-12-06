@@ -10,15 +10,17 @@ datasource db {
 
 /// 奖杯组类型
 enum TrophyType {
-  GOLD   @map("gold") /// 金杯
-  SILVER @map("silver") /// 银杯
-  BRONZE @map("bronze") /// 铜杯
+  PLATINUM @map("platinum") /// 白金杯
+  GOLD     @map("gold") /// 金杯
+  SILVER   @map("silver") /// 银杯
+  BRONZE   @map("bronze") /// 铜杯
 }
 
 /// 奖杯事件类型
 enum TrophyEventType {
   LOGIN_DAYS         @map("login_days") /// 登录天数
   NEW_SENTENCE_COUNT @map("new_sentence_count") /// 学习语句次数
+  LOGIN_STREAK_DAYS  @map("login_streak_days") /// 连续登录天数
 
   @@map("TrophyTriggerEventType")
 }
@@ -35,13 +37,22 @@ enum TrophyStatus {
   INACTIVE @map("inactive")
 }
 
+/// 学习偏好
+enum LearningPreference {
+  MORE_NEW    @map("more_new") /// 更多新词
+  MORE_REVIEW @map("more_review") /// 更多复习
+  BALANCE     @map("balance") /// 均衡
+}
+
 /// 用户表
 model User {
-  id            BigInt @id @default(autoincrement()) @db.UnsignedBigInt
-  username      String @unique @db.VarChar(50)
-  nickname      String @default("") @db.VarChar(100)
+  id                 BigInt             @id @default(autoincrement()) @db.UnsignedBigInt
+  username           String             @unique @db.VarChar(50)
+  nickname           String             @default("") @db.VarChar(100)
   /// 语句难度等级
-  sentenceLevel Int    @default(0) @map("sentence_level") @db.UnsignedTinyInt
+  sentenceLevel      Int                @default(0) @map("sentence_level") @db.UnsignedTinyInt
+  /// 学习偏好
+  learningPreference LearningPreference @default(BALANCE) @map("learning_preference")
 
   wechatOpenid String? @unique @map("wechat_openid") @db.VarChar(255)
   googleOpenid String? @unique @map("google_openid") @db.VarChar(255)
@@ -156,6 +167,7 @@ model Trophy {
   updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
   deletedAt DateTime? @map("deleted_at") @db.DateTime(0)
 
+  @@unique([name])
   @@unique([id])
   @@map("trophies")
 }
@@ -189,6 +201,8 @@ model UserMetric {
   lastLoginDate    Int @default(0) @map("last_login_date")
   /// 学习语句数量
   newSentenceCount Int @default(0) @map("new_sentence_count") @db.UnsignedInt
+  /// 连续登录天数
+  loginStreakDays  Int @default(0) @map("login_streak_days") @db.UnsignedInt
 
   createdAt DateTime  @default(now()) @map("created_at") @db.DateTime(0)
   updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)

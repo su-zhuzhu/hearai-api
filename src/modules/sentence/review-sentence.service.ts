@@ -1,4 +1,4 @@
-import { SPEAKERS } from '@/common/constants/constants';
+import { getMap } from '@/common/tools/tool';
 import { PrismaService } from '@/database/prisma.service';
 import { Injectable } from '@nestjs/common';
 import { groupBy, maxBy, minBy, sample, without } from 'es-toolkit';
@@ -67,14 +67,32 @@ export class ReviewSentenceService {
     // 计算复习紧迫度
     const rankedSentences = this.rankReviewSentences(histories);
 
-    return rankedSentences.slice(0, limit).map((sentence) => ({
-      sentenceId: sentence.sentenceId,
-      isReviewed: true,
-      // 优先推送没听过没错过的Speaker
-      speaker: sample(
-        without(Object.values(SPEAKERS), sentence.strangeSpeaker),
-      ),
-    }));
+    // 获取语句的Speakers
+    const sentenceSpeakers = await this.prisma.sentence.findMany({
+      where: {
+        id: {
+          in: rankedSentences.map((item) => item.sentenceId),
+        },
+      },
+      select: {
+        id: true,
+        speakers: true,
+      },
+    });
+    const sentenceSpeakerMap = getMap(sentenceSpeakers, 'id');
+
+    return rankedSentences.slice(0, limit).map((sentence) => {
+      const sentenceSpeaker = sentenceSpeakerMap.get(sentence.sentenceId);
+      const speakers = sentenceSpeaker?.speakers?.split(',') ?? [];
+      return {
+        sentenceId: sentence.sentenceId,
+        isReviewed: true,
+        // 优先推送没听过没错过的Speaker
+        speaker: sample(
+          without(Object.values(speakers), sentence.strangeSpeaker),
+        ),
+      };
+    });
   }
 
   /**

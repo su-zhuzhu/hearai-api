@@ -15,6 +15,7 @@ export class UserController {
     return {
       nickname: user.nickname,
       sentenceLevel: user.sentenceLevel,
+      learningPreference: user.learningPreference,
       createdAt: user.createdAt,
     };
   }
@@ -28,6 +29,7 @@ export class UserController {
     return {
       nickname: user.nickname,
       sentenceLevel: user.sentenceLevel,
+      learningPreference: user.learningPreference,
       createdAt: user.createdAt,
     };
   }

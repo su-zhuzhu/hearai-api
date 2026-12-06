@@ -4,4 +4,5 @@ export interface UserSentenceHistoryDto {
   tokenizeWords: string[];
   translation: string;
   pronUrl: string | null;
+  activityCover: string | null;
 }

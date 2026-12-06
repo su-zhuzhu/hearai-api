@@ -1,4 +1,3 @@
-import { SPEAKERS } from '@/common/constants/constants';
 import { getToday } from '@/common/tools/tool';
 import { SentenceWhereInput } from '@/generated/prisma/models';
 import { Injectable } from '@nestjs/common';
@@ -93,6 +92,7 @@ export class LearningSentenceService {
       },
       select: {
         id: true,
+        speakers: true,
       },
       skip,
       take: learningWordCount,
@@ -109,7 +109,7 @@ export class LearningSentenceService {
       })),
       ...defaultCandidates.map((v) => ({
         id: v.id,
-        speaker: sample(SPEAKERS), // 要求每次都是随机
+        speaker: sample(v.speakers?.split(',') ?? []), // 要求每次都是随机
       })),
     ]).slice(0, learningWordCount);
     return learningSentences.map((sentence) => ({

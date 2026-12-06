@@ -29,7 +29,11 @@ export class TrophyService {
   @Transactional()
   async checkGrant(
     userId: bigint,
-    metric: { loginDays: number; newSentenceCount: number },
+    metric: {
+      loginDays: number;
+      newSentenceCount: number;
+      loginStreakDays: number;
+    },
   ) {
     const activeTrophies = await this.txHost.tx.trophy.findMany({
       where: {
@@ -99,6 +103,22 @@ export class TrophyService {
           });
         }
       }
+      if (trophy.event === TrophyEventType.LOGIN_STREAK_DAYS) {
+        if (metric.loginStreakDays >= trophy.threshold) {
+          data.push({
+            userId,
+            trophyId: trophy.id,
+            trophyType: trophy.trophyType,
+          });
+          notificationData.push({
+            userId,
+            type: NotificationType.TROPHY_UNLOCKED,
+            title: `恭喜！你解锁了一个新的奖杯 ${trophy.name}`,
+            content: '',
+            readAt: null,
+          });
+        }
+      }
     }
     if (data.length === 0) {
       return;
@@ -115,6 +135,7 @@ export class TrophyService {
    */
   async getMyTrophyCount(userId: bigint): Promise<TrophyCount> {
     const data = {
+      [TrophyType.PLATINUM]: 0,
       [TrophyType.GOLD]: 0,
       [TrophyType.SILVER]: 0,
       [TrophyType.BRONZE]: 0,
@@ -219,8 +240,8 @@ export class TrophyService {
         trophyType: trophy.trophyType,
         name: trophy.isHidden ? '-' : trophy.name,
         desc: trophy.isHidden ? '-' : trophy.desc,
-        progress: trophy.isHidden ? 0 : progress,
-        threshold: trophy.isHidden ? 0 : trophy.threshold,
+        progress: progress,
+        threshold: trophy.threshold,
         isHidden: trophy.isHidden,
         isFinished: false,
         finishedAt: null,

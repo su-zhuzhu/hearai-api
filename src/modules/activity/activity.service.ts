@@ -1,5 +1,4 @@
 import { getToday } from '@/common/tools/tool';
-import { ActivityWhereInput } from '@/generated/prisma/models';
 import { Injectable, Logger } from '@nestjs/common';
 import { parse } from 'date-fns';
 import { PrismaService } from '../../database/prisma.service';
@@ -24,7 +23,15 @@ export class ActivityService {
     const today = getToday();
 
     const activities = await this.prisma.activity.findMany({
-      where: all ? {} : this.getAvailableWhere(today),
+      where: all
+        ? // 至少不能是未来还未开始的活动
+          { OR: [{ startDate: null }, { startDate: { lte: today } }] }
+        : {
+            AND: [
+              { OR: [{ startDate: null }, { startDate: { lte: today } }] },
+              { OR: [{ endDate: null }, { endDate: { gte: today } }] },
+            ],
+          },
       select: {
         id: true,
         name: true,
@@ -49,7 +56,9 @@ export class ActivityService {
     });
 
     return activities.map(({ _count, ...activity }) => {
-      const userActivity = userActivities.find(({ id }) => id === activity.id);
+      const userActivity = userActivities.find(
+        ({ activityId }) => activityId === activity.id,
+      );
       const startDate = activity.startDate
         ? parse(activity.startDate.toString(), 'yyyyMMdd', new Date())
         : null;
@@ -70,14 +79,5 @@ export class ActivityService {
         isAvailable,
       };
     });
-  }
-
-  private getAvailableWhere(today: number): ActivityWhereInput {
-    return {
-      AND: [
-        { OR: [{ startDate: null }, { startDate: { lte: today } }] },
-        { OR: [{ endDate: null }, { endDate: { gte: today } }] },
-      ],
-    };
   }
 }

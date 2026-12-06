@@ -3,6 +3,9 @@ export interface DictDto {
   translation: string;
   ukPhonetic: string;
   usPhonetic: string;
-  ukPronUrl: string | null;
-  usPronUrl: string | null;
+  pronUrl: string | null;
+}
+
+export interface DictPronDto {
+  pronUrl: string | null;
 }

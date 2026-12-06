@@ -1,9 +1,9 @@
 import { TransactionAdapter } from '@/database/transactional';
 import { Transactional, TransactionHost } from '@nestjs-cls/transactional';
 import { Injectable, Logger } from '@nestjs/common';
+import { format, subDays } from 'date-fns';
 import { PrismaService } from '../../database/prisma.service';
 import { TrophyService } from '../trophy/trophy.service';
-import { format } from 'date-fns';
 
 @Injectable()
 export class UserMetricService {
@@ -28,8 +28,20 @@ export class UserMetricService {
 
   @Transactional()
   async onLoginDays(userId: bigint): Promise<void> {
-    const today = Number(format(new Date(), 'yyyyMMdd'));
+    const now = new Date();
+    const today = Number(format(now, 'yyyyMMdd'));
+    const yesterday = Number(format(subDays(now, 1), 'yyyyMMdd'));
 
+    // 更新持续登录天数（一定在 更新登录天数 之前）
+    await this.txHost.tx.userMetric.updateMany({
+      where: { userId, lastLoginDate: yesterday },
+      data: {
+        loginStreakDays: {
+          increment: 1,
+        },
+      },
+    });
+    // 更新登录天数
     await this.txHost.tx.userMetric.updateMany({
       where: { userId, lastLoginDate: { not: today } },
       data: {
@@ -39,6 +51,7 @@ export class UserMetricService {
         lastLoginDate: today,
       },
     });
+
     const metric = await this.txHost.tx.userMetric.findUniqueOrThrow({
       where: { userId },
     });
@@ -46,6 +59,7 @@ export class UserMetricService {
     await this.trophyService.checkGrant(userId, {
       loginDays: metric.loginDays,
       newSentenceCount: metric.newSentenceCount,
+      loginStreakDays: metric.loginStreakDays,
     });
   }
 
@@ -63,6 +77,7 @@ export class UserMetricService {
     await this.trophyService.checkGrant(userId, {
       loginDays: metric.loginDays,
       newSentenceCount: metric.newSentenceCount,
+      loginStreakDays: metric.loginStreakDays,
     });
   }
 }

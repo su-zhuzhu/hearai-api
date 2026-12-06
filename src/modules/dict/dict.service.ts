@@ -1,9 +1,9 @@
+import { OssService } from '@/common/providers/oss.provider';
 import { PrismaService } from '@/database/prisma.service';
 import { Injectable, Logger } from '@nestjs/common';
-import { DictDto } from './dto/dict.dto';
-import { OssService } from '@/common/providers/oss.provider';
 import { sample } from 'es-toolkit';
-import { SPEAKERS } from '@/common/constants/constants';
+import { DictDto } from './dto/dict.dto';
+import { DICT_SPEAKERS } from '@/common/constants/constants';
 
 @Injectable()
 export class DictService {
@@ -29,7 +29,7 @@ export class DictService {
 
   /**
    * 获取单词内容
-   * @param word
+   * @param md5
    * @param sourceLang
    * @param targetLang
    * @returns
@@ -42,26 +42,23 @@ export class DictService {
     });
     if (data == null) return null;
     data.translation = this.formatTranslation(data.translation);
-    const ukPronUrl = await this.getPronUrl(data.word, 'uk', sample(SPEAKERS));
-    const usPronUrl = await this.getPronUrl(data.word, 'us', sample(SPEAKERS));
+    const pronUrl = await this.getPronUrl(data.word, sample(DICT_SPEAKERS));
 
     return {
       word: data.word,
       translation: data.translation,
       ukPhonetic: data.ukPhonetic,
       usPhonetic: data.usPhonetic,
-      ukPronUrl,
-      usPronUrl,
+      pronUrl,
     };
   }
 
-  private async getPronUrl(
+  async getPronUrl(
     word: string,
-    phoneticType: 'uk' | 'us',
-    speaker: string,
+    speaker: string = sample(DICT_SPEAKERS),
   ): Promise<string | null> {
     return this.ossService.generateSignatureUrl(
-      `word_pronunciations/speakers/${speaker}/${phoneticType}/${word}.opus`,
+      `word_pronunciations/speakers/${speaker}/${word}.opus`,
     );
   }
 
