@@ -251,6 +251,8 @@ model UserNotification {
   userId  BigInt           @map("user_id") @db.UnsignedBigInt
   /// 通知类型
   type    NotificationType
+  /// 二级分类，通用业务标识
+  subType String           @map("sub_type") @db.VarChar(100)
   /// 通知标题
   title   String           @db.VarChar(100)
   /// 通知内容

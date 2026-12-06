@@ -60,6 +60,7 @@ export class TrophyService {
     const notificationData: {
       userId: bigint;
       type: NotificationType;
+      subType: string;
       title: string;
       content: string;
       readAt: Date | null;
@@ -81,6 +82,7 @@ export class TrophyService {
           notificationData.push({
             userId,
             type: NotificationType.TROPHY_UNLOCKED,
+            subType: trophy.trophyType,
             title: `恭喜！你解锁了一个新的奖杯 ${trophy.name}`,
             content: '',
             readAt: null,
@@ -97,6 +99,7 @@ export class TrophyService {
           notificationData.push({
             userId,
             type: NotificationType.TROPHY_UNLOCKED,
+            subType: trophy.trophyType,
             title: `恭喜！你解锁了一个新的奖杯 ${trophy.name}`,
             content: '',
             readAt: null,
@@ -113,6 +116,7 @@ export class TrophyService {
           notificationData.push({
             userId,
             type: NotificationType.TROPHY_UNLOCKED,
+            subType: trophy.trophyType,
             title: `恭喜！你解锁了一个新的奖杯 ${trophy.name}`,
             content: '',
             readAt: null,

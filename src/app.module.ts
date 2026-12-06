@@ -14,6 +14,7 @@ import { PrismaClient } from './generated/prisma/client';
 import { ActivityModule } from './modules/activity/activity.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { DictModule } from './modules/dict/dict.module';
+import { NotificationModule } from './modules/notification/notification.module';
 import { SentenceModule } from './modules/sentence/sentence.module';
 import { StatModule } from './modules/stat/stat.module';
 import { TrophyModule } from './modules/trophy/trophy.module';
@@ -36,6 +37,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
     TrophyModule,
     UserMetricModule,
     ActivityModule,
+    NotificationModule,
     StatModule,
     CacheModule.register({ isGlobal: true }),
     ThrottlerModule.forRoot({
