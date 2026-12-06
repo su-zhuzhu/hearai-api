@@ -5,20 +5,29 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import type { Request } from 'express';
-import { TOKEN_KEY } from '../constants/constants';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 import { AuthUser } from '../interfaces/auth-user.interface';
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
+  private readonly jwtIssuer: string;
+  private readonly jwtAudience: string;
+  private readonly jwtSecret: string;
+
   constructor(
     private jwtService: JwtService,
     private reflector: Reflector,
     private readonly userService: UserService,
-  ) {}
+    private readonly configService: ConfigService,
+  ) {
+    this.jwtIssuer = this.configService.get('JWT_ISSUER', '');
+    this.jwtAudience = this.configService.get('JWT_AUDIENCE', '');
+    this.jwtSecret = this.configService.get('JWT_SECRET', '');
+  }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
@@ -34,22 +43,25 @@ export class JwtAuthGuard implements CanActivate {
       throw new UnauthorizedException('未登录，请先登录');
     }
 
+    let payload: AuthUser;
     try {
-      const payload: AuthUser = await this.jwtService.verifyAsync(token);
-      // 校验数据库
-      await this.userService.findById(BigInt(payload.userId));
-      request['user'] = payload;
+      payload = await this.jwtService.verifyAsync(token, {
+        algorithms: ['HS256'],
+        issuer: this.jwtIssuer,
+        audience: this.jwtAudience,
+        secret: this.jwtSecret,
+      });
     } catch {
+      // 只有 token 本身的问题才是 401
       throw new UnauthorizedException('登录已过期，请重新登录');
     }
+    // 校验数据库；数据库错误交给全局过滤器转 500
+    await this.userService.findById(BigInt(payload.userId));
+    request['user'] = payload;
     return true;
   }
 
   private extractToken(request: Request): string | undefined {
-    const cookies = request.cookies as Record<string, string> | undefined;
-    if (cookies?.[TOKEN_KEY]) {
-      return cookies[TOKEN_KEY];
-    }
     const authHeader = request.headers.authorization;
     if (authHeader?.startsWith('Bearer ')) {
       return authHeader.substring(7);

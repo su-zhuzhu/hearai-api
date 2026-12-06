@@ -1,10 +1,11 @@
 import { CurrUser } from '@/common/decorators/current-user.decorator';
 import { Public } from '@/common/decorators/public.decorator';
 import type { AuthUser } from '@/common/interfaces/auth-user.interface';
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import { ThrottlerGuard } from '@nestjs/throttler';
+import { UserService } from '../user/user.service';
 import { AuthService } from './auth.service';
 import { SignInfo } from './dto/sign-info.dto';
-import { UserService } from '../user/user.service';
 
 @Controller('api/auth')
 export class AuthController {
@@ -27,6 +28,7 @@ export class AuthController {
     );
   }
 
+  @UseGuards(ThrottlerGuard)
   @Public()
   @Post('sign-up-wechat')
   async signUpWechat(
@@ -38,6 +40,7 @@ export class AuthController {
     return this.authService.signUpWechat(body.code);
   }
 
+  @UseGuards(ThrottlerGuard)
   @Public()
   @Post('sign-up-google')
   async signUpGoogle(

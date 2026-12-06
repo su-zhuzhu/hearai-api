@@ -20,6 +20,7 @@ import { TrophyModule } from './modules/trophy/trophy.module';
 import { UserMetricModule } from './modules/user-metric/user-metric.module';
 import { UserModule } from './modules/user/user.module';
 import { CacheModule } from '@nestjs/cache-manager';
+import { ThrottlerModule } from '@nestjs/throttler';
 
 @Module({
   imports: [
@@ -36,6 +37,25 @@ import { CacheModule } from '@nestjs/cache-manager';
     ActivityModule,
     StatModule,
     CacheModule.register({ isGlobal: true }),
+    ThrottlerModule.forRoot({
+      throttlers: [
+        {
+          name: 'short',
+          ttl: 1000,
+          limit: 3,
+        },
+        {
+          name: 'medium',
+          ttl: 10000,
+          limit: 20,
+        },
+        {
+          name: 'long',
+          ttl: 60000,
+          limit: 100,
+        },
+      ],
+    }),
     ClsModule.forRoot({
       global: true,
       middleware: {

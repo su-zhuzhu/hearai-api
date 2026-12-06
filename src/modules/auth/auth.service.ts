@@ -11,6 +11,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { OAuth2Client } from 'google-auth-library';
+import type { StringValue } from 'ms';
 import { lastValueFrom } from 'rxjs';
 import { UserService } from '../user/user.service';
 import { SignInfo } from './dto/sign-info.dto';
@@ -22,6 +23,10 @@ export class AuthService {
   private readonly wechatSecret: string;
   private readonly googleClientId: string;
   private readonly googleClient: OAuth2Client;
+  private readonly jwtIssuer: string;
+  private readonly jwtAudience: string;
+  private readonly jwtExpiresIn: string;
+  private readonly jwtSecret: string;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -34,6 +39,10 @@ export class AuthService {
     this.wechatSecret = this.configService.get('WECHAT_SECRET', '');
     this.googleClientId = this.configService.get('GOOGLE_CLIENT_ID', '');
     this.googleClient = new OAuth2Client(this.googleClientId);
+    this.jwtIssuer = this.configService.get('JWT_ISSUER', '');
+    this.jwtAudience = this.configService.get('JWT_AUDIENCE', '');
+    this.jwtExpiresIn = this.configService.get('JWT_EXPIRES_IN', '');
+    this.jwtSecret = this.configService.get('JWT_SECRET', '');
   }
 
   async signUpWechat(code: string): Promise<SignInfo> {
@@ -111,11 +120,19 @@ export class AuthService {
    * @param user
    */
   private async buildToken(user: User): Promise<string> {
-    return this.jwtService.signAsync<AuthUser>({
-      userId: user.id.toString(),
-      nickname: user.nickname,
-      isWechatUser: user.wechatOpenid != null,
-      isGoogleUser: user.googleOpenid != null,
-    });
+    return this.jwtService.signAsync<AuthUser>(
+      {
+        userId: user.id.toString(),
+        isWechatUser: user.wechatOpenid != null,
+        isGoogleUser: user.googleOpenid != null,
+      },
+      {
+        algorithm: 'HS256',
+        audience: this.jwtAudience,
+        issuer: this.jwtIssuer,
+        expiresIn: this.jwtExpiresIn as StringValue,
+        secret: this.jwtSecret,
+      },
+    );
   }
 }
