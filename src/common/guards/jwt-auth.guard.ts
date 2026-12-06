@@ -11,6 +11,7 @@ import { JwtService } from '@nestjs/jwt';
 import type { Request } from 'express';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 import { AuthUser } from '../interfaces/auth-user.interface';
+import { PrismaService } from '@/database/prisma.service';
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
@@ -19,6 +20,7 @@ export class JwtAuthGuard implements CanActivate {
   private readonly jwtSecret: string;
 
   constructor(
+    private prisma: PrismaService,
     private jwtService: JwtService,
     private reflector: Reflector,
     private readonly userService: UserService,
@@ -59,8 +61,18 @@ export class JwtAuthGuard implements CanActivate {
       // 只有 token 本身的问题才是 401
       throw new UnauthorizedException('登录已过期，请重新登录');
     }
-    // 校验数据库；数据库错误交给全局过滤器转 500
-    await this.userService.findById(BigInt(payload.userId));
+
+    // Session 是否被吊销
+    const session = await this.prisma.userSession.findFirst({
+      where: {
+        id: BigInt(payload.sid),
+        userId: BigInt(payload.userId),
+        revokedAt: null,
+      },
+      select: { id: true },
+    });
+    if (!session) throw new UnauthorizedException('登录已失效');
+
     request['user'] = payload;
     return true;
   }
