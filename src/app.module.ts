@@ -24,13 +24,14 @@ import { ThrottlerModule } from '@nestjs/throttler';
 
 @Module({
   imports: [
+    // 先加载环境变量，供各模块的 Provider 初始化时读取
+    ConfigModule.forRoot({ isGlobal: true }),
     // 事件总线：跨模块解耦通信（监听器由各模块 Provider 上的 @OnEvent 自动注册）
     EventEmitterModule.forRoot(),
     AuthModule,
     UserModule,
     SentenceModule,
     DictModule,
-    ConfigModule.forRoot({ isGlobal: true }),
     PrismaModule,
     TrophyModule,
     UserMetricModule,

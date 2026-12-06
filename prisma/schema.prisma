@@ -147,6 +147,38 @@ model UserLoginHistory {
   @@map("user_login_history")
 }
 
+/// 用户会话表（refresh token）
+model UserSession {
+  id     BigInt @id @default(autoincrement()) @db.UnsignedBigInt
+  userId BigInt @map("user_id") @db.UnsignedBigInt
+
+  /// 当前 refresh token 的 SHA-256 哈希
+  refreshTokenHash       String    @unique @map("refresh_token_hash") @db.VarChar(64)
+  /// 上一个 refresh token 的哈希，宽限期内允许重放（防止响应丢失导致登出）
+  previousTokenHash      String?   @map("previous_token_hash") @db.VarChar(64)
+  /// 上一个 refresh token 的宽限截止时间
+  previousTokenExpiresAt DateTime? @map("previous_token_expires_at") @db.DateTime(0)
+
+  /// 客户端 UA
+  deviceInfo String @default("") @map("device_info") @db.VarChar(1000)
+  ip         String @default("") @db.VarChar(64)
+
+  /// 当前 refresh token 过期时间（滑动续期）
+  expiresAt         DateTime  @map("expires_at") @db.DateTime(0)
+  /// 会话绝对过期时间（不可通过续期突破）
+  absoluteExpiresAt DateTime  @map("absolute_expires_at") @db.DateTime(0)
+  /// 吊销时间，null 表示有效
+  revokedAt         DateTime? @map("revoked_at") @db.DateTime(0)
+  lastUsedAt        DateTime? @map("last_used_at") @db.DateTime(0)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+
+  @@index([userId])
+  @@index([previousTokenHash])
+  @@map("user_sessions")
+}
+
 /// 奖杯表
 model Trophy {
   id         BigInt          @id @default(autoincrement()) @db.UnsignedBigInt

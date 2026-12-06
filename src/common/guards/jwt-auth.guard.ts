@@ -45,12 +45,16 @@ export class JwtAuthGuard implements CanActivate {
 
     let payload: AuthUser;
     try {
-      payload = await this.jwtService.verifyAsync(token, {
+      payload = await this.jwtService.verifyAsync<AuthUser>(token, {
         algorithms: ['HS256'],
         issuer: this.jwtIssuer,
         audience: this.jwtAudience,
         secret: this.jwtSecret,
       });
+      if (!payload?.userId || !payload?.sid) {
+        // 旧 token 没有 sid，无法关联会话，按过期处理
+        throw new UnauthorizedException('登录已过期，请重新登录');
+      }
     } catch {
       // 只有 token 本身的问题才是 401
       throw new UnauthorizedException('登录已过期，请重新登录');

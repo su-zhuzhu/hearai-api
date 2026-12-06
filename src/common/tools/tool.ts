@@ -28,3 +28,11 @@ export function getToday(): number {
 export function getMap<T, K extends keyof T>(data: T[], key: K): Map<T[K], T> {
   return new Map(data.map((item) => [item[key], item]));
 }
+
+/**
+ * 读取正整数型环境变量，非法/缺失时回退默认值。
+ */
+export function toPositiveInt(value: unknown, fallback: number): number {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : fallback;
+}

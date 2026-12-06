@@ -31,7 +31,7 @@ export class UserService {
     await this.txHost.tx.userLoginHistory.create({
       data: {
         userId: id,
-        deviceInfo,
+        deviceInfo: deviceInfo.slice(0, 1000),
       },
     });
 
